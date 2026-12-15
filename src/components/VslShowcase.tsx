@@ -392,19 +392,12 @@ export function VslShowcase() {
       ref={sectionRef}
       id="film"
       aria-label="Imperio product film"
-      className="sw-film-sec bg-background py-14 md:py-24"
+      className="bg-background py-10 md:py-24"
     >
       <div
         data-cinema={!renderMode && !isFullscreen ? "aperture" : undefined}
-        className="cinema-aperture mx-auto max-w-[1360px] px-[var(--sw-pad)]"
+        className="cinema-aperture mx-auto max-w-[1300px] px-0 md:px-6"
       >
-        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--sw-rule)] pb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-          <span className="flex items-center gap-2 text-foreground">
-            <span className="inline-block size-1.5 bg-primary" aria-hidden="true" />
-            00 / Infrastructure Briefing Film
-          </span>
-          <span>0:42 · MT5, TradeLocker &amp; Private Core</span>
-        </div>
         <div
           ref={frameRef}
           onPointerDown={(e) => {
@@ -425,7 +418,7 @@ export function VslShowcase() {
           className={
             renderMode || isFullscreen
               ? "fixed inset-0 z-[9999] overflow-hidden bg-[#000000]"
-              : "group relative aspect-video w-full cursor-pointer overflow-hidden border border-[var(--sw-rule)] bg-[#000000]"
+              : "group relative aspect-video w-full cursor-pointer overflow-hidden border-y border-white/15 bg-[#000000] md:border"
           }
         >
           <div
@@ -458,9 +451,9 @@ export function VslShowcase() {
             </div>
 
             {!renderMode && isPaused && (
-              <div className="pointer-events-none absolute inset-0 z-[8] flex items-center justify-center bg-black/35">
-                <div className="flex items-center gap-2.5 rounded-lg border border-white/20 bg-black/80 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white backdrop-blur-xl">
-                  <Play className="size-3.5 fill-current text-primary" />
+              <div className="pointer-events-none absolute inset-0 z-[8] flex items-center justify-center bg-black/45">
+                <div className="flex items-center gap-2.5 border border-white/25 bg-[#0e0e0f] px-4 py-2 text-[12px] font-medium text-white">
+                  <Play className="size-3.5 fill-current text-[#ff4f12]" />
                   <span>Paused · Tap to resume</span>
                 </div>
               </div>
@@ -508,25 +501,25 @@ export function VslShowcase() {
                       togglePlay();
                     }
                   }}
-                  className="group/scrub relative flex h-5 w-full cursor-pointer touch-none items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="group/scrub relative flex h-6 w-full cursor-pointer touch-none items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
-                  <div className="relative h-1 w-full overflow-hidden rounded-full bg-white/15 transition-[height] duration-150 group-hover/scrub:h-1.5">
+                  <div className="relative h-1 w-full overflow-hidden bg-white/20 transition-[height] duration-150 group-hover/scrub:h-1.5">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-white/85 to-[#FF5500]"
+                      className="h-full bg-[#ff4f12]"
                       style={{ width: `${progressPct}%` }}
                     />
                     {VSL_CHAPTERS.slice(1).map((c) => (
                       <span
                         key={c.atMs}
                         aria-hidden="true"
-                        className="absolute inset-y-0 w-[1.5px] bg-black/75"
+                        className="absolute inset-y-0 w-[1.5px] bg-black/85"
                         style={{ left: `${(c.atMs / TOTAL_DURATION_MS) * 100}%` }}
                       />
                     ))}
                   </div>
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white opacity-0 shadow-sm transition-opacity duration-150 group-hover/scrub:opacity-100"
+                    className="pointer-events-none absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 bg-white opacity-0 transition-opacity duration-150 group-hover/scrub:opacity-100"
                     style={{ left: `${progressPct}%` }}
                   />
                 </div>
@@ -538,7 +531,7 @@ export function VslShowcase() {
                       type="button"
                       onClick={togglePlay}
                       aria-label={isPaused ? "Play product film" : "Pause product film"}
-                      className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-white/[0.06] text-white backdrop-blur-2xl transition-colors duration-200 hover:border-white/30 hover:bg-white/[0.11] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      className="flex size-10 shrink-0 cursor-pointer items-center justify-center border border-white/25 bg-[#0e0e0f] text-white transition-colors duration-200 hover:border-[#ff4f12] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     >
                       {isPaused ? (
                         <Play className="size-3.5 translate-x-[0.5px] fill-current" />
@@ -546,14 +539,14 @@ export function VslShowcase() {
                         <Pause className="size-3.5 fill-current" />
                       )}
                     </button>
-                    <div className="flex min-w-0 items-center gap-1.5 font-mono text-[11px] tabular-nums tracking-[0.02em] text-white/85 sm:gap-2">
-                      <span className="shrink-0 whitespace-nowrap">
-                        {formatSec(elapsedMs)} <span className="text-white/40">/ 0:42</span>
+                    <div className="flex min-w-0 items-center gap-1.5 text-[12px] tabular-nums text-white/90 sm:gap-2">
+                      <span className="shrink-0 whitespace-nowrap font-medium">
+                        {formatSec(elapsedMs)} <span className="text-white/45">/ 0:42</span>
                       </span>
-                      <span aria-hidden="true" className="shrink-0 text-white/30">
+                      <span aria-hidden="true" className="shrink-0 text-white/35">
                         ·
                       </span>
-                      <span className="truncate text-white/70">{activeChapter}</span>
+                      <span className="truncate text-white/75">{activeChapter}</span>
                     </div>
                   </div>
 
@@ -564,12 +557,12 @@ export function VslShowcase() {
                       onFocus={() => soundEngine.warm()}
                       onClick={() => void toggleSound()}
                       aria-label={muted ? "Unmute product film" : "Mute product film"}
-                      className="flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/15 bg-white/[0.06] px-3 text-[11px] font-medium tracking-[-0.01em] text-white backdrop-blur-2xl transition-colors duration-200 hover:border-white/30 hover:bg-white/[0.11] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:gap-2 sm:px-3.5 sm:text-[12px]"
+                      className="flex h-10 cursor-pointer items-center gap-1.5 whitespace-nowrap border border-white/25 bg-[#0e0e0f] px-3 text-[12px] font-medium text-white transition-colors duration-200 hover:border-[#ff4f12] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:gap-2 sm:px-3.5"
                     >
                       {muted ? (
-                        <Volume2 className="size-3.5 text-primary" />
+                        <Volume2 className="size-3.5 text-[#ff4f12]" />
                       ) : (
-                        <VolumeX className="size-3.5 text-white/75" />
+                        <VolumeX className="size-3.5 text-white/80" />
                       )}
                       <span>{muted ? "Unmute" : "Mute"}</span>
                     </button>
@@ -591,7 +584,7 @@ export function VslShowcase() {
                             ? "Expand film in landscape"
                             : "Fullscreen"
                       }
-                      className="flex h-9 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.06] px-2.5 text-[11px] font-medium text-white backdrop-blur-2xl transition-colors duration-200 hover:border-white/30 hover:bg-white/[0.11] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:size-9 sm:px-0"
+                      className="flex h-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 border border-white/25 bg-[#0e0e0f] px-2.5 text-[12px] font-medium text-white transition-colors duration-200 hover:border-[#ff4f12] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:size-10 sm:px-0"
                     >
                       {isFullscreen ? (
                         <Minimize2 className="size-3.5 text-white/90" />

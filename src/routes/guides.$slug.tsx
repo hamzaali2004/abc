@@ -124,7 +124,7 @@ function EngineeringGuidePage() {
                 <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
                   {metric.label}
                 </p>
-                <p className="mt-3 font-display text-2xl font-medium text-foreground tabular-nums md:text-3xl">
+                <p className="mt-3 font-['Funnel_Display'] text-2xl font-medium text-white tabular-nums md:text-3xl">
                   {metric.value}
                 </p>
                 <p className="mt-2.5 text-[13px] leading-[1.55] text-muted-foreground">
@@ -217,7 +217,7 @@ function EngineeringGuidePage() {
             <div className="overflow-hidden rounded-[18px] border border-border bg-card">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3.5">
                 <div className="min-w-0">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-primary">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-primary">
                     Inbound Webhook Payload
                   </p>
                   <p className="truncate font-mono text-[11px] text-muted-foreground">
@@ -227,7 +227,7 @@ function EngineeringGuidePage() {
                 <button
                   type="button"
                   onClick={() => copyText(inputJson, setCopiedInput)}
-                  className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-lg border border-border bg-background/60 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-foreground transition-colors hover:border-primary hover:text-primary"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border bg-background/60 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-foreground transition-colors hover:border-primary hover:text-primary"
                 >
                   {copiedInput ? (
                     <>
@@ -247,7 +247,7 @@ function EngineeringGuidePage() {
             <div className="overflow-hidden rounded-[18px] border border-border bg-card">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3.5">
                 <div className="min-w-0">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-primary">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-primary">
                     Deterministic Output Contract
                   </p>
                   <p className="truncate font-mono text-[11px] text-muted-foreground">
@@ -257,7 +257,7 @@ function EngineeringGuidePage() {
                 <button
                   type="button"
                   onClick={() => copyText(outputJson, setCopiedOutput)}
-                  className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-lg border border-border bg-background/60 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-foreground transition-colors hover:border-primary hover:text-primary"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border bg-background/60 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-foreground transition-colors hover:border-primary hover:text-primary"
                 >
                   {copiedOutput ? (
                     <>
@@ -356,7 +356,7 @@ function EngineeringGuidePage() {
         {/* 9. Related Blueprints & Direct Brief CTA */}
         <section className="mt-16 grid gap-5 lg:grid-cols-2">
           <div className="rounded-[18px] border border-border bg-card p-6 md:p-7">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-primary">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-primary">
               Related Blueprints
             </p>
             <div className="mt-4 divide-y divide-border">
@@ -378,7 +378,7 @@ function EngineeringGuidePage() {
 
           <div className="flex flex-col justify-between rounded-[18px] border border-border bg-card p-6 md:p-7">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-primary">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-primary">
                 Deploy inside your VPC
               </p>
               <h2 className="mt-3 text-2xl font-medium text-foreground">

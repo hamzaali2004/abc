@@ -8,7 +8,7 @@ const pad = (value: number) => String(value).padStart(2, "0");
 const wrap = (value: number) => ((value % total) + total) % total;
 // Signed distance on the ring, in the range -total/2 .. total/2.
 const ringDelta = (value: number) => ((((value + total / 2) % total) + total) % total) - total / 2;
-const cardGap = () => (window.innerWidth < 768 ? 170 : Math.min(280, window.innerWidth * 0.22));
+const cardGap = () => (window.innerWidth < 768 ? 200 : Math.min(280, window.innerWidth * 0.22));
 
 // Wheel physics, in cards and milliseconds: a flick glides and slows, then a light spring
 // clicks it into the nearest card. Scrolling the pinned story drives the same spring.

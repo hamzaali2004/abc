@@ -461,7 +461,7 @@ export function SceneCoreEngine({ sceneTimeMs }: { sceneTimeMs: number }) {
           <BrandMark className="relative mt-6 h-[56px] w-[65px]" />
 
           <div
-            className="relative mt-4 font-display text-[52px] font-semibold tracking-[-0.03em] leading-none"
+            className="relative mt-4 font-['Funnel_Display'] text-[52px] font-semibold tracking-[-0.03em] leading-none"
             style={{
               backgroundImage: "linear-gradient(180deg, #FFFFFF 20%, #C6C6CE 100%)",
               WebkitBackgroundClip: "text",
@@ -848,7 +848,7 @@ export function SceneSignOff({ sceneTimeMs }: { sceneTimeMs: number }) {
       >
         <BrandMark className="h-[104px] w-[122px]" />
         <span
-          className="font-display text-[88px] font-semibold tracking-[-0.03em] leading-none"
+          className="font-['Funnel_Display'] text-[88px] font-semibold tracking-[-0.03em] leading-none"
           style={{
             backgroundImage: "linear-gradient(180deg, #FFFFFF 22%, #C6C6CE 100%)",
             WebkitBackgroundClip: "text",

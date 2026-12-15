@@ -91,6 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { name: "theme-color", content: "#0e0e0f" },
       { name: "author", content: "Imperio Automation" },
       { name: "google-site-verification", content: "OnPiB3ZvTV0VGVlVQb1riEqv_9EYi3ixmhDXo1iQp1o" },
       { property: "og:site_name", content: "Imperio Automation" },
@@ -103,12 +104,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "stylesheet", href: swissCss },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400..600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap",
-      },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
   }),

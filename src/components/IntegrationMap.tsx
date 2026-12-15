@@ -66,6 +66,7 @@ export function IntegrationMap() {
         aria-pressed={active === i}
         onMouseEnter={() => setPick(i)}
         onFocus={() => setPick(i)}
+        onClick={() => setPick((cur) => (cur === i ? null : i))}
         onMouseLeave={() => setPick(null)}
         onBlur={() => setPick(null)}
       >

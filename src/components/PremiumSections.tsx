@@ -27,19 +27,18 @@ const tiers = [
   ],
 ] as const;
 
+// Guardrails printed as Löyly "rooms": each plate inked by what it protects.
 const guards = [
   {
     Icon: ShieldCheck,
     word: "Code",
-    code: "01",
     kind: "heat",
     t: "We never let AI guess payout math",
-    d: "Drawdown math, IP correlation, copy-trading detection, and payout eligibility stay in strict, rule-based code, never LLM guesswork. AI handles trader support words, while flagged withdrawals pause for your risk lead.",
+    d: "Drawdown math, IP correlation, copy-trading detection, and payout eligibility stay in strict, rule-based code, never LLM guesswork. We use AI only where language matters, like trader support, while flagged withdrawals pause for your risk lead.",
   },
   {
     Icon: Gauge,
     word: "Logged",
-    code: "02",
     kind: "cold",
     t: "Full audit logs",
     d: "Every payout check, rule lookup, and Discord ticket reply is logged inside your database.",
@@ -47,7 +46,6 @@ const guards = [
   {
     Icon: GitBranch,
     word: "Reversible",
-    code: "03",
     kind: "rest",
     t: "Safe rollbacks",
     d: "Schema checks and versioned releases, with rollback steps agreed for your trading stack.",
@@ -55,7 +53,6 @@ const guards = [
   {
     Icon: Lock,
     word: "Private",
-    code: "04",
     kind: "cold",
     t: "Model privacy controls",
     d: "Client-owned infrastructure. Provider retention and training terms are reviewed before any trader data is sent.",
@@ -93,12 +90,11 @@ export function PremiumSections() {
           </p>
         </div>
         <div className="sw-rooms">
-          {guards.map(({ Icon, word, code, kind, t, d }) => (
+          {guards.map(({ Icon, word, kind, t, d }) => (
             <article key={t} className="sw-room" data-reveal>
               <div className="sw-room-plate" data-kind={kind}>
-                <span className="sw-room-code font-mono">{code}</span>
                 <span className="sw-room-word">{word}</span>
-                <Icon className="sw-room-icon" aria-hidden="true" />
+                <Icon className="sw-room-icon" />
               </div>
               <h3>{t}</h3>
               <p>{d}</p>
@@ -129,13 +125,12 @@ export function PremiumSections() {
         <div className="sw-plans">
           {tiers.map(([n, d, f], i) => {
             const p = prices[i]!;
-            const featured = i === 1;
             return (
-              <article key={n} className="sw-plan" data-feat={featured || undefined}>
-                <div className="sw-plan-top">
-                  <h3>{n}</h3>
-                  {featured ? <span className="sw-plan-kicker font-mono">Core build</span> : null}
-                </div>
+              <article key={n} className="sw-plan" data-feat={i === 1 || undefined}>
+                <h3>
+                  {n}
+                  {i === 1 ? <span>Core engagement</span> : null}
+                </h3>
                 <div className="sw-pprice">
                   {"pre" in p ? <em>{p.pre}</em> : null}
                   <b>{p.big}</b>
@@ -149,13 +144,13 @@ export function PremiumSections() {
                   ))}
                 </ul>
                 <a
-                  className={`sw-btn ${featured ? "sw-solid sw-on-accent" : "sw-line"}`}
-                  href={`/contact?scope=${i === 0 ? "teardown" : featured ? "core-build" : "retainer"}`}
+                  className={`sw-btn ${i === 1 ? "sw-solid sw-on-accent" : "sw-line"}`}
+                  href={`/contact?scope=${i === 0 ? "teardown" : i === 1 ? "core-build" : "retainer"}`}
                 >
                   {i === 0 ? "Get my free teardown" : "Start project brief"}
                   <ArrowUpRight className="sw-arr size-4" />
                 </a>
-                {featured ? <div className="sw-plan-dots" aria-hidden="true" /> : null}
+                {i === 1 ? <div className="sw-plan-dots" aria-hidden="true" /> : null}
               </article>
             );
           })}

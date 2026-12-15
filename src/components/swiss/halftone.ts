@@ -2,12 +2,12 @@
 // @ts-nocheck
 /**
  * Two-ink halftone screen (port of the Löyly landing's canvas renderer).
- * Accent ink = heat on the grid, cold ink = depth on the gaps. Fixed dot budget; idles smoothly,
- * accelerates during triggered waves, pauses off-screen / hidden tabs, adapts pitch on slower GPUs.
+ * Accent ink = heat on the grid, black ink = cold on the gaps. Fixed dot budget; idles slowly,
+ * runs full speed only during a wave, stops off screen / in hidden tabs, coarsens on slow renderers.
  */
 
 const TAU = Math.PI * 2;
-const WAVE_LIFE = 1.85;
+const WAVE_LIFE = 1.7;
 const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
 const smoothstep = (e0, e1, x) => {
   const t = clamp((x - e0) / (e1 - e0), 0, 1);
@@ -36,20 +36,20 @@ const fbm = (x, y) => noise2(x, y) * 0.65 + noise2(x * 2.03 + 17.1, y * 2.03 - 4
 
 function heroField(x, y, w, h, t, waves, out) {
   const wide = w >= h;
-  const rx = wide ? w * 0.62 : w * 1.18,
-    ry = wide ? h * 0.92 : h * 0.48;
-  const n = fbm(x / 200, y / 200 + t * 0.085);
+  const rx = wide ? w * 0.6 : w * 1.25,
+    ry = wide ? h * 0.92 : h * 0.5;
+  const n = fbm(x / 210, y / 210 + t * 0.09);
   const dx = (x - w) / rx,
     dy = (y - h * 1.02) / ry;
-  let a = 1 - smoothstep(0.18, 1.02, Math.sqrt(dx * dx + dy * dy) + (n - 0.5) * 0.55);
-  const n2 = noise2(x / 115 + 40, y / 115 - t * 0.05);
-  const cx = (x - w) / (wide ? w * 0.28 : w * 0.62),
-    cy = (y - h) / (wide ? h * 0.44 : h * 0.2);
+  let a = 1 - smoothstep(0.2, 1.02, Math.sqrt(dx * dx + dy * dy) + (n - 0.5) * 0.55);
+  const n2 = noise2(x / 120 + 40, y / 120 - t * 0.05);
+  const cx = (x - w) / (wide ? w * 0.27 : w * 0.6),
+    cy = (y - h) / (wide ? h * 0.42 : h * 0.18);
   const core = 1 - smoothstep(0.35, 1.05, Math.sqrt(cx * cx + cy * cy) + (n2 - 0.5) * 0.5);
   const p0x = wide ? w * 0.36 : -w * 0.1,
     p0y = h * 1.06,
     p1x = w * 1.02,
-    p1y = wide ? h * 0.58 : h * 0.72;
+    p1y = wide ? h * 0.6 : h * 0.74;
   const vx = p1x - p0x,
     vy = p1y - p0y,
     len2 = vx * vx + vy * vy;
@@ -68,22 +68,21 @@ function heroField(x, y, w, h, t, waves, out) {
     const age = t - wv.t;
     if (age < 0 || age > WAVE_LIFE) continue;
     const p = age / WAVE_LIFE;
-    const R = (1 - (1 - p) * (1 - p) * (1 - p)) * Math.hypot(w, h) * 0.64;
+    const R = (1 - (1 - p) * (1 - p) * (1 - p)) * Math.hypot(w, h) * 0.6;
     const ddx = x - wv.x,
-      ddy = (y - (wv.y - p * h * 0.34)) * 0.65;
+      ddy = (y - (wv.y - p * h * 0.35)) * 0.62;
     const d = Math.sqrt(ddx * ddx + ddy * ddy);
-    const ring = (d - R) / (82 + 130 * p);
+    const ring = (d - R) / (80 + 120 * p);
     const fade = 1 - p;
-    const up = d > 1 ? clamp(0.32 + 0.68 * (-ddy / d), 0.12, 1) : 1;
-    wsum += Math.exp(-ring * ring) * fade * up * (0.55 + 0.42 * n);
-    k *= 1 - 0.38 * fade * Math.exp(-ring * ring);
+    const up = d > 1 ? clamp(0.3 + 0.7 * (-ddy / d), 0.1, 1) : 1;
+    wsum += Math.exp(-ring * ring) * fade * up * (0.5 + 0.4 * n);
+    k *= 1 - 0.35 * fade * Math.exp(-ring * ring);
   }
   a = clamp(a, 0, 1);
   out.w = Math.min(wsum, 1 - a);
   out.a = a + out.w;
   out.k = clamp(k, 0, 1);
 }
-
 function coolField(x, y, w, h, t, waves, out) {
   out.w = 0;
   const u = x / w,
@@ -93,14 +92,13 @@ function coolField(x, y, w, h, t, waves, out) {
   out.a = (1 - smoothstep(0.1, 0.72, u + (n - 0.5) * 0.35)) * edge;
   out.k = smoothstep(0.3, 0.95, u + (n - 0.5) * 0.35) * edge;
 }
-
 function stripField(x, y, w, h, t, waves, out) {
   out.w = 0;
   out.k = 0;
   const n = fbm(x / 60, y / 60 + t * 0.2);
   out.a = clamp((1 - smoothstep(0, 1, x / w + (n - 0.5) * 0.5)) * 0.9, 0, 1);
 }
-
+// Blank paper at rest; heat only where a wave is rolling through (motion-only accents).
 function pulseField(x, y, w, h, t, waves, out) {
   let a = 0,
     k = 0;
@@ -122,47 +120,25 @@ function pulseField(x, y, w, h, t, waves, out) {
   out.k = clamp(k, 0, 1);
   out.w = 0;
 }
-
-/* plume: right-side rising wave, preserving clean contrast on text columns */
+/* plume: the tall right-side wave. The shared hero field, with its faint left-edge dots removed
+   and the left side faded out, so the bottom-left stays pure black. */
 function plumeField(x, y, w, h, t, waves, out) {
   heroField(x, y, w, h, t, waves, out);
-  const wide = w >= h;
   const u = x / w;
-  const v = y / h;
-  const mask = wide ? smoothstep(0.18, 0.48, u) : Math.max(smoothstep(0.45, 0.88, v), smoothstep(0.42, 0.85, u) * 0.45);
-  out.a *= mask;
-  out.w *= wide ? smoothstep(0.12, 0.44, u) : Math.max(0.4, mask);
+  out.a *= smoothstep(0.2, 0.5, u);
+  out.w *= smoothstep(0.2, 0.5, u);
 }
-
-/* drift: horizontal warm halftone plume for testimonial quote band */
-function driftField(x, y, w, h, t, waves, out) {
-  const n = fbm(x / 180 - t * 0.06, y / 180 + t * 0.04);
-  const u = x / w;
-  const v = y / h;
-  const dx = (u - 0.88) / 0.55;
-  const dy = (v - 0.55) / 0.85;
-  const a = clamp(1 - smoothstep(0.1, 1.05, Math.sqrt(dx * dx + dy * dy) + (n - 0.5) * 0.55), 0, 1);
-  const coreDx = (u - 0.95) / 0.28;
-  const coreDy = (v - 0.6) / 0.45;
-  const k = clamp(1 - smoothstep(0.3, 1.0, Math.sqrt(coreDx * coreDx + coreDy * coreDy) + (n - 0.5) * 0.4), 0, 1);
-  out.a = a * 0.85;
-  out.k = k * 0.72;
-  out.w = 0;
-}
-
 const FIELDS = {
   plume: plumeField,
   hero: heroField,
   cool: coolField,
   strip: stripField,
   pulse: pulseField,
-  drift: driftField,
 };
-
 function quietness(x, y, x0, y0, x1, y1) {
   const dx = Math.max(x0 - x, 0, x - x1),
     dy = Math.max(y0 - y, 0, y - y1);
-  return 1 - smoothstep(0, 44, Math.sqrt(dx * dx + dy * dy));
+  return 1 - smoothstep(0, 48, Math.sqrt(dx * dx + dy * dy));
 }
 const reduced =
   typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -170,8 +146,8 @@ const reduced =
 function mount(cv, opts = {}) {
   const kind = opts.kind || "hero",
     pitch = opts.pitch || 9,
-    budget = opts.budget || 14000;
-  const live = (kind === "hero" || kind === "plume" || kind === "pulse" || kind === "drift") && !reduced;
+    budget = opts.budget || 15000;
+  const live = (kind === "hero" || kind === "plume" || kind === "pulse") && !reduced;
   const box = cv.parentElement,
     c2d = cv.getContext("2d");
   let w = 1,
@@ -182,10 +158,9 @@ function mount(cv, opts = {}) {
     raf = 0,
     last = 0,
     onScreen = true,
-    destroyed = false,
     zones = [],
     calmZones = [];
-  let inks = { accent: "#ff5700", ink: "#0d0d0d" };
+  let inks = { accent: "#ff4f12", ink: "#0d0d0d" };
   const waves = [],
     start = performance.now(),
     out = { a: 0, k: 0, w: 0 };
@@ -194,13 +169,12 @@ function mount(cv, opts = {}) {
   const readInks = () => {
     const cs = getComputedStyle(cv);
     inks = {
-      accent: cs.getPropertyValue("--accent").trim() || "#ff5700",
+      accent: cs.getPropertyValue("--accent").trim() || "#ff4f12",
       ink: cs.getPropertyValue("--cold").trim() || "#0d0d0d",
     };
   };
 
   function draw(t) {
-    if (destroyed) return;
     const t0 = performance.now();
     c2d.clearRect(0, 0, w, h);
     const cols = Math.ceil(w / step) + 1,
@@ -217,6 +191,7 @@ function mount(cv, opts = {}) {
         field(x, y, w, h, t, waves, out);
         let a = out.a,
           k = out.k;
+        // calm zones (headlines, buttons): idle dots stay, 94% of the passing wave is removed
         if (out.w > 0) {
           for (let z = 0; z < calmZones.length; z += 4) {
             const c = quietness(
@@ -227,7 +202,7 @@ function mount(cv, opts = {}) {
               calmZones[z + 2],
               calmZones[z + 3],
             );
-            if (c > 0) a -= out.w * 0.92 * c;
+            if (c > 0) a -= out.w * 0.94 * c;
           }
           a = Math.max(0, a);
         }
@@ -263,9 +238,7 @@ function mount(cv, opts = {}) {
       step = Math.max(pitch, Math.sqrt((w * h) / budget)) + slow;
     }
   }
-
   function size() {
-    if (destroyed) return;
     const r = box.getBoundingClientRect();
     w = Math.max(1, Math.round(r.width));
     h = Math.max(1, Math.round(r.height));
@@ -282,10 +255,12 @@ function mount(cv, opts = {}) {
     readInks();
     zones = [];
     calmZones = [];
+    // Phones: quiet/calm lists search the whole hero section (the canvas wrapper holds no text).
+    // Desktop keeps the approved look and searches the wrapper only, as it always has.
     const phoneScope =
       opts.phoneScope &&
       typeof matchMedia === "function" &&
-      matchMedia("(max-width: 860px)").matches
+      matchMedia("(max-width: 767px)").matches
         ? cv.closest(opts.phoneScope)
         : null;
     const qroot = phoneScope || box;
@@ -303,10 +278,9 @@ function mount(cv, opts = {}) {
       }
     draw(now());
   }
-
   function loop(ts) {
     raf = 0;
-    if (destroyed || !onScreen || document.hidden) return;
+    if (!onScreen || document.hidden) return;
     const t = now();
     const active = waves.some((wv) => t - wv.t < WAVE_LIFE);
     if (kind === "pulse" && !active) {
@@ -323,38 +297,29 @@ function mount(cv, opts = {}) {
     raf = requestAnimationFrame(loop);
   }
   const wake = () => {
-    if (live && !raf && !destroyed) raf = requestAnimationFrame(loop);
+    if (live && !raf) raf = requestAnimationFrame(loop);
   };
-  const ro = new ResizeObserver(() => size());
-  ro.observe(box);
-  let io = null;
+  new ResizeObserver(() => size()).observe(box);
   if (live) {
-    io = new IntersectionObserver((e) => {
+    new IntersectionObserver((e) => {
       onScreen = e[0].isIntersecting;
       if (onScreen) wake();
-    });
-    io.observe(box);
+    }).observe(box);
     document.addEventListener("visibilitychange", wake);
   }
   size();
   wake();
   return {
     wave(x, y) {
-      if (reduced || destroyed) return;
+      if (reduced) return;
       waves.push({ x, y, t: now() });
+      // at most two waves at once, per the halftone spec
       if (waves.length > 2) waves.shift();
       wake();
     },
     redraw() {
       readInks();
       size();
-    },
-    destroy() {
-      destroyed = true;
-      if (raf) cancelAnimationFrame(raf);
-      ro.disconnect();
-      io?.disconnect();
-      document.removeEventListener("visibilitychange", wake);
     },
   };
 }

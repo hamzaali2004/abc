@@ -1,137 +1,61 @@
 import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Instagram } from "@/components/icons";
+import { AssistantWall } from "@/components/ui/assistant-wall";
 import { founderTestimonials } from "@/components/FounderVideos";
-import { SwissHalftone } from "@/components/swiss/SwissHalftone";
 
-/**
- * Löyly drift halftone quote stage: single monumental quote over a subtle halftone drift field,
- * tactile pip switcher, and clean founder attribution.
- */
-export function TextTestimonials() {
-  const [idx, setIdx] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const items = founderTestimonials;
-  const current = items[idx] ?? items[0]!;
+// AssistantWall reads its messages in thirds (centre column, right columns, left columns);
+// each third cycles every founder in a different order so neighbours never repeat.
+const order = [0, 1, 2, 3, 4, 2, 3, 4, 0, 1, 4, 0, 1, 2, 3];
 
-  useEffect(() => {
-    if (paused) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
-    const timer = window.setInterval(() => {
-      setIdx((v) => (v + 1) % items.length);
-    }, 6800);
-    return () => window.clearInterval(timer);
-  }, [paused, items.length]);
-
-  const step = (dir: number) => {
-    setPaused(true);
-    setIdx((v) => (v + dir + items.length) % items.length);
-  };
-
+/** Founder quotes on the Assistant Wall: the card anatomy kept, the message replaced by the quote. */
+function QuoteCard({ i }: { i: number }) {
+  const c = founderTestimonials[order[i] ?? 0]!;
   return (
-    <section
-      id="testimonials"
-      className="sw-quotes ink bg-background text-foreground"
-      aria-labelledby="quotes-title"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      <div className="sw-quotes-inner">
-        <div className="sw-shead">
-          <p className="eyebrow">In their words</p>
-          <h2 id="quotes-title">Don’t take our word for it.</h2>
-          <p>
-            Founders and trading desks who started with our web platforms and digital systems, in
-            their own words.
-          </p>
-        </div>
+    <div className="sw-qcard">
+      <img className="sw-qcard-avatar" src={c.poster} alt="" loading="lazy" />
+      <p className="sw-qcard-quote">“{c.quote}”</p>
+      <div className="sw-qcard-rule" aria-hidden="true" />
+      <p className="sw-qcard-who">
+        <b>{c.name}</b>
+        <span>{c.title}</span>
+      </p>
+      <span className="sw-qcard-mark" aria-hidden="true" />
+    </div>
+  );
+}
 
-        <div className="sw-quote-stage" aria-live="polite">
-          <SwissHalftone kind="drift" quiet=".sw-quote-body, .sw-quote-foot" />
-
-          <div className="sw-quote-head">
-            <span className="sw-quote-mark" aria-hidden="true">
-              “
-            </span>
-            <span className="sw-quote-count font-mono">
-              0{idx + 1} / 0{items.length}
-            </span>
-          </div>
-
-          <blockquote key={current.name} className="sw-quote-body sw-roll">
-            “{current.quote}”
-          </blockquote>
-
-          <div className="sw-quote-foot">
-            <div className="sw-quote-who">
-              <img
-                src={current.poster}
-                alt={current.name}
-                width={56}
-                height={56}
-                loading="lazy"
-                className="sw-quote-avatar"
-                data-round="true"
-              />
-              <div>
-                <p className="sw-quote-name">{current.name}</p>
-                <p className="sw-quote-role">{current.title}</p>
-                {current.social && (
-                  <a
-                    href={current.social.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${current.name} on Instagram (opens in a new tab)`}
-                    className="sw-quote-ig"
-                  >
-                    <Instagram className="size-3.5" aria-hidden="true" />
-                    <span>{current.social.handle}</span>
-                    {current.social.followers && (
-                      <span className="sw-quote-followers">{current.social.followers}</span>
-                    )}
-                  </a>
-                )}
-              </div>
-            </div>
-
-            <div className="sw-quote-nav">
-              <div className="sw-quote-pips" role="tablist" aria-label="Select founder quote">
-                {items.map((item, k) => (
-                  <button
-                    key={item.name}
-                    type="button"
-                    role="tab"
-                    aria-selected={k === idx}
-                    aria-label={`Read quote from ${item.name}`}
-                    onClick={() => {
-                      setPaused(true);
-                      setIdx(k);
-                    }}
-                    className="sw-quote-pip"
-                  />
-                ))}
-              </div>
-              <div className="sw-quote-arrows">
-                <button
-                  type="button"
-                  onClick={() => step(-1)}
-                  aria-label="Previous founder quote"
-                  className="sw-quote-arrow"
-                >
-                  <ChevronLeft className="size-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => step(1)}
-                  aria-label="Next founder quote"
-                  className="sw-quote-arrow"
-                >
-                  <ChevronRight className="size-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+export function TextTestimonials() {
+  // the wall measures the browser and seeds random noise: render it client-side only
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  return (
+    <section id="testimonials" className="sw-quotes" aria-labelledby="quotes-title">
+      <div className="sw-shead">
+        <p className="eyebrow">In their words</p>
+        <h2 id="quotes-title">Don’t take our word for it.</h2>
+        <p>
+          Founders and trading desks who started with our storefronts and digital platforms, in
+          their own words.
+        </p>
+      </div>
+      <div className="sw-quotes-wall sw-raw">
+        {ready ? (
+          <AssistantWall
+            messages={order.map((k) => {
+              const c = founderTestimonials[k]!;
+              return `${c.name}, ${c.title}: ${c.quote}`;
+            })}
+            interval={10}
+            background="#0e0e0f"
+            glow="#ff4f12"
+            haze="#ff4f12"
+            glass="#4c535b"
+            accent="#2a0d03"
+            text="#efefec"
+            font='"Helvetica Neue", Helvetica, "Nimbus Sans", "FreeSans", Arial, sans-serif'
+            badge="imperio"
+            renderCard={(i) => <QuoteCard i={i} />}
+          />
+        ) : null}
       </div>
     </section>
   );

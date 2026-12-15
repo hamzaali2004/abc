@@ -69,11 +69,11 @@ export function IndustryMenu({
                     to="/integrations/$slug"
                     params={{ slug: guide.key }}
                     onClick={onSelect}
-                    className="nav-item group flex min-w-0 items-center gap-2.5 rounded-lg px-2 py-2.5 transition-colors hover:bg-primary/5 focus-visible:outline focus-visible:outline-primary"
+                    className="nav-item group flex min-w-0 items-center gap-2.5 px-2 py-2.5 transition-colors hover:bg-primary/5 focus-visible:outline focus-visible:outline-primary"
                     style={{ "--d": `${index * 35}ms` } as React.CSSProperties}
                   >
                     <span
-                      className="icon-tile grid size-9 shrink-0 place-items-center rounded-lg"
+                      className="icon-tile grid size-9 shrink-0 place-items-center"
                       style={
                         {
                           "--h": `${[28, 350, 45, 15, 330, 60][(guide.number - 1) % 6]}`,

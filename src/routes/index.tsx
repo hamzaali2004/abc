@@ -1,15 +1,17 @@
 import type React from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useExperience } from "@/hooks/use-experience";
 import { ServicesAccordion, CaseStudies, ProcessBand } from "@/components/StudioSections";
 import { FaqSection, Booking, MegaFooter, homeFaqs } from "@/components/ClosingSections";
 import { SiteNav } from "@/components/SiteNav";
 import { SwissHalftone } from "@/components/swiss/SwissHalftone";
-import { ArrowUpRight, ArrowRight, RotateCcw } from "@/components/icons";
+import { Button } from "@/components/ui/button";
+import { ArrowUpRight, ArrowRight } from "@/components/icons";
 import { PremiumSections } from "@/components/PremiumSections";
 import { ExperienceSections, GiantWordmark } from "@/components/ExperienceSections";
 import { founderTestimonials } from "@/components/FounderVideos";
+import { EngineBlade } from "@/components/EngineBlade";
 import { ClientClipsCarousel } from "@/components/ClientClipsCarousel";
 import { VslShowcase } from "@/components/VslShowcase";
 import { SwissEngine } from "@/components/swiss/SwissEngine";
@@ -151,7 +153,6 @@ const guarantees = [
   ["Private", "Client-owned infrastructure"],
   ["Gated", "Deterministic payout rules"],
 ] as const;
-
 const tickerIcon: Record<string, number> = {
   "MT4 / MT5": 5,
   cTrader: 6,
@@ -164,7 +165,6 @@ const tickerIcon: Record<string, number> = {
   Postgres: 11,
   HubSpot: 4,
 };
-
 const technologies = [
   "MT4 / MT5",
   "cTrader",
@@ -178,83 +178,30 @@ const technologies = [
   "HubSpot",
 ];
 
-function HeroGauge() {
-  const [surging, setSurging] = useState(false);
-  const timerRef = useRef<number | null>(null);
-  const heroRef = useRef<HTMLDivElement | null>(null);
-
+function Index() {
+  // Measure where the CTA row sits, so the bottom architectural rule can sit 28px beneath it
   useEffect(() => {
+    const sync = () => {
+      const hero = document.querySelector<HTMLElement>("section.sw-hero");
+      const ctas = hero?.querySelector<HTMLElement>(".sw-ctas");
+      if (!hero || !ctas) return;
+      const h = hero.getBoundingClientRect();
+      const c = ctas.getBoundingClientRect();
+      // convert screen pixels to the page's own CSS pixels (the page can be scaled)
+      const scale = hero.offsetHeight > 0 ? h.height / hero.offsetHeight : 1;
+      hero.style.setProperty("--cta-bottom", `${Math.round((c.bottom - h.top) / scale)}px`);
+    };
+    sync();
+    window.addEventListener("resize", sync);
+    window.addEventListener("load", sync);
     return () => {
-      if (timerRef.current) window.clearTimeout(timerRef.current);
+      window.removeEventListener("resize", sync);
+      window.removeEventListener("load", sync);
     };
   }, []);
-
-  const triggerSurge = () => {
-    setSurging(true);
-    if (timerRef.current) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => setSurging(false), 1850);
-    const gaugeEl = heroRef.current;
-    const section = gaugeEl?.closest("section");
-    if (section && gaugeEl) {
-      const sr = section.getBoundingClientRect();
-      const gr = gaugeEl.getBoundingClientRect();
-      window.dispatchEvent(
-        new CustomEvent("imperio:hero-wave", {
-          detail: {
-            x: gr.left - sr.left + gr.width * 0.5,
-            y: gr.top - sr.top + gr.height * 0.5,
-          },
-        }),
-      );
-    } else {
-      window.dispatchEvent(new CustomEvent("imperio:hero-wave"));
-    }
-  };
-
-  return (
-    <div ref={heroRef} className="sw-gauge" data-surge={surging || undefined}>
-      <p className="sw-glabel">
-        <span>{surging ? "NFP surge wave active" : guarantees[0][1]}</span>
-        <span className="sw-gdot" aria-hidden />
-      </p>
-      <p className="sw-gval" aria-live="polite">
-        {surging ? (
-          <>
-            4.2<small>x load</small>
-          </>
-        ) : (
-          <>
-            {guarantees[0][0].replace("%", "")}
-            <small>%</small>
-          </>
-        )}
-      </p>
-      <div className="sw-gbar" aria-hidden>
-        {Array.from({ length: 10 }, (_, i) => (
-          <i key={i} style={{ "--i": i } as React.CSSProperties} />
-        ))}
-      </div>
-      <dl className="sw-grows">
-        {guarantees.slice(1).map(([val, label]) => (
-          <div key={label}>
-            <dt>{val}</dt>
-            <dd>{label}</dd>
-          </div>
-        ))}
-      </dl>
-      <button type="button" onClick={triggerSurge} className="sw-throw">
-        <span>Test spike wave</span>
-        <RotateCcw className="size-3.5" aria-hidden="true" />
-      </button>
-    </div>
-  );
-}
-
-function Index() {
   useExperience();
   useSwissParallax();
   const headline = ["Private AI", "Infrastructure", "for Trading Firms."] as const;
-
   return (
     <div id="top" className="mobile-refined min-h-screen overflow-x-clip">
       <a href="#main" className="skip-link">
@@ -269,8 +216,8 @@ function Index() {
       >
         <SwissHalftone
           kind="plume"
-          quiet=".sw-h1 > span, .sw-lead p, .sw-gauge, .sw-kicker"
-          calm=".sw-lead a, .sw-ctas a"
+          quiet=".sw-h1 > span, .sw-lead p, .sw-gauge, .sw-kicker, .hero-m-proof"
+          calm=".sw-lead .hero-button, .sw-ctas a"
           phoneScope="section"
         />
         <div className="hm-grid" aria-hidden="true">
@@ -297,7 +244,29 @@ function Index() {
             For prop firms, brokerages &amp; fintechs
           </div>
 
-          <HeroGauge />
+          <div className="sw-gauge">
+            <p className="sw-glabel">
+              <span>{guarantees[0][1]}</span>
+              <span className="sw-gdot" aria-hidden />
+            </p>
+            <p className="sw-gval">
+              {guarantees[0][0].replace("%", "")}
+              <small>%</small>
+            </p>
+            <div className="sw-gbar" aria-hidden>
+              {Array.from({ length: 10 }, (_, i) => (
+                <i key={i} style={{ "--i": i } as React.CSSProperties} />
+              ))}
+            </div>
+            <dl className="sw-grows">
+              {guarantees.slice(1).map(([val, label]) => (
+                <div key={label}>
+                  <dt>{val}</dt>
+                  <dd>{label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
 
           <h1 id="hero-title" className="sw-h1">
             {headline.map((line) => (
@@ -332,17 +301,29 @@ function Index() {
               </a>
             </div>
           </div>
+
+          <div className="hero-m">
+            <dl className="hero-m-proof">
+              {guarantees.map(([val, label]) => (
+                <div key={label}>
+                  <dt>{val}</dt>
+                  <dd>{label}</dd>
+                </div>
+              ))}
+            </dl>
+            <EngineBlade />
+          </div>
         </div>
       </section>
 
       <section
-        className="brand-marquee relative overflow-hidden py-6 md:py-9"
+        className="brand-marquee relative overflow-hidden py-8 md:py-10"
         aria-label="Technology ecosystem"
       >
         {[technologies, technologies.slice().reverse()].map((row, r) => (
           <div
             key={r}
-            className={`brand-track flex w-max font-display text-2xl font-medium ${r ? "mt-5 brand-track-reverse" : ""}`}
+            className={`brand-track flex w-max text-2xl font-medium ${r ? "mt-6 brand-track-reverse" : ""}`}
           >
             {[0, 1].map((copy) => (
               <div

@@ -80,7 +80,7 @@ export function useExperience() {
           });
           io.unobserve(el);
         }),
-      { threshold: 0.16 },
+      { threshold: 0.01, rootMargin: "220px 0px 220px 0px" },
     );
     document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
 
@@ -88,9 +88,10 @@ export function useExperience() {
       if (motion.matches || e.pointerType !== "mouse" || !(e.target instanceof Element)) return;
       const el = e.target.closest<HTMLElement>(".spot");
       if (!el) return;
+      const zoom = parseFloat(getComputedStyle(document.documentElement).zoom || "1") || 1;
       const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+      el.style.setProperty("--mx", `${(e.clientX - r.left) / zoom}px`);
+      el.style.setProperty("--my", `${(e.clientY - r.top) / zoom}px`);
     };
 
     const quote = document.querySelector<HTMLElement>("[data-quote]");

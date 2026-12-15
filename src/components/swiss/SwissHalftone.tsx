@@ -1,14 +1,14 @@
 import { useEffect, useRef } from "react";
 import { mountHalftone } from "./halftone";
 
-/** Live halftone screen: click open grid or trigger a surge event to roll a wave through the dots. */
+/** Live halftone screen for the hero: click anywhere in the hero to roll a wave through the dots. */
 export function SwissHalftone({
   kind = "hero",
   quiet,
   calm,
   phoneScope,
 }: {
-  kind?: "hero" | "plume" | "cool" | "pulse" | "drift";
+  kind?: "hero" | "plume" | "cool" | "pulse";
   quiet?: string;
   calm?: string;
   phoneScope?: string;
@@ -17,9 +17,10 @@ export function SwissHalftone({
   useEffect(() => {
     const cv = ref.current;
     if (!cv) return;
-    const h = mountHalftone(cv, { kind, pitch: 9, budget: 14000, quiet, calm, phoneScope });
+    const h = mountHalftone(cv, { kind, pitch: 9, budget: 15000, quiet, calm, phoneScope });
     const host = cv.parentElement?.closest("section") ?? cv.parentElement;
     const onClick = (e: MouseEvent) => {
+      // no waves from links, controls, the readout card or the lead copy
       if (
         (e.target as HTMLElement).closest(
           "a,button,input,textarea,select,.sw-gauge,.sw-lead,[data-no-wave]",
@@ -29,23 +30,12 @@ export function SwissHalftone({
       const r = cv.getBoundingClientRect();
       h.wave(e.clientX - r.left, e.clientY - r.top);
     };
-    const onSurge = (e: Event) => {
-      const detail = (e as CustomEvent<{ x?: number; y?: number }>).detail;
-      const r = cv.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      const x = detail?.x ?? r.width * 0.82;
-      const y = detail?.y ?? r.height * 0.62;
-      h.wave(x, y);
-    };
     host?.addEventListener("click", onClick);
     const onStock = () => h.redraw();
     window.addEventListener("stockchange", onStock);
-    window.addEventListener("imperio:hero-wave", onSurge);
     return () => {
       host?.removeEventListener("click", onClick);
       window.removeEventListener("stockchange", onStock);
-      window.removeEventListener("imperio:hero-wave", onSurge);
-      h.destroy();
     };
   }, [kind, quiet, calm, phoneScope]);
   return (

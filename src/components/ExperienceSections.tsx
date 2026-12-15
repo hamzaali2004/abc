@@ -106,7 +106,7 @@ export function GiantWordmark() {
       data-scroll-stage="wordmark"
       className="wordmark-stage ink pointer-events-none select-none overflow-hidden bg-background px-5 pt-4 pb-2 text-foreground md:px-6"
     >
-      <p className="wordmark text-center font-display text-[22vw] font-medium leading-[0.8]">
+      <p className="wordmark text-center text-[22vw] font-bold leading-[0.8] tracking-[-0.06em]">
         imperio
         <HalftoneWordmark text="imperio" />
       </p>

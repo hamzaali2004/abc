@@ -301,7 +301,7 @@ function TestimonialTile({
             <h3 className="truncate text-[14px] font-medium tracking-[-0.01em] text-foreground">
               {client.name}
             </h3>
-            <div className="mt-0.5 truncate font-mono text-[11px] uppercase tracking-[0.08em] text-foreground/75">
+            <div className="mt-0.5 truncate font-mono text-[9px] uppercase tracking-[0.12em] text-foreground/65">
               {client.title}
               {client.social?.followers ? ` · ${client.social.followers}` : ""}
             </div>
@@ -349,8 +349,8 @@ export function FounderVideos() {
           We built their prop firm sites. Now we automate their backend.
         </h2>
         <p className="mt-6 max-w-xl text-[17px] leading-[1.6]">
-          Founders and trading desks who started with our high-converting web platforms and digital
-          systems, and scale on our private backend infrastructure.
+          Founders and trading desks who started with our high-converting storefronts and digital
+          platforms, and scale on our private backend systems.
         </p>
       </div>
       <p data-reveal className="founder-bridge">

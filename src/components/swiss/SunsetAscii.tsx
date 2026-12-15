@@ -11,9 +11,9 @@ import { useEffect, useRef } from "react";
  */
 export type SunsetLayer = "sky" | "far" | "near";
 
-const ORANGE = "#ff5700";
-const WHITE = "#ffffff";
-const BLACK = "#050505";
+const ORANGE = "#ff4f12";
+const WHITE = "#efefec";
+const BLACK = "#0e0e0f";
 const HORIZON = 0.7;
 const SUN = { x: 0.5, y: 0.52, r: 0.14 };
 

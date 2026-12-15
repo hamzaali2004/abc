@@ -16,7 +16,7 @@ export default tseslint.config(
       ".lovable",
       ".playwright-cli",
       ".aistudio/**",
-      "public/**",
+      "public/assets/aistudio/**",
       "src/routeTree.gen.ts",
     ],
   },
