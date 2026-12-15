@@ -2,9 +2,8 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
 /**
- * One persistent way to act on phones: a "Get my free teardown" bar that appears once the hero
- * is gone, and steps aside whenever another orange CTA is already on screen (a section's own
- * button, the final CTA, the site footer) or the menu is open. Never two identical buttons in view.
+ * Persistent mobile thumb-zone primary CTA: appears once the hero is scrolled past,
+ * steps aside whenever another orange primary CTA is visible or the menu drawer is open.
  */
 export function FloatingBrief() {
   const [show, setShow] = useState(false);
@@ -12,7 +11,9 @@ export function FloatingBrief() {
   useEffect(() => {
     const hero = document.querySelector(".sw-hero");
     const blockers = [
-      ...document.querySelectorAll<HTMLElement>("a.sw-solid, #contact, #about, #client-clips .cw-dock"),
+      ...document.querySelectorAll<HTMLElement>(
+        "a.sw-solid, #contact, #about, #client-clips .cw-dock",
+      ),
     ].filter((el) => !el.closest(".sw-float"));
     let pastHero = false;
     const inView = new Set<Element>();

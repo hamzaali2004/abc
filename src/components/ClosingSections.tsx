@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from "react";
-import { ChevronDown, ArrowRight, ArrowUpRight, Check, Lock } from "@/components/icons";
+import { ChevronDown, ArrowRight, ArrowUpRight, Lock } from "@/components/icons";
 import { BrandMark } from "@/components/BrandMark";
-import { Button } from "@/components/ui/button";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { scopingAnswer } from "@/content/engagement-pricing";
 
@@ -45,21 +44,18 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="mx-auto grid max-w-[1300px] gap-12 px-5 py-16 md:px-6 md:py-28 lg:grid-cols-[1fr_1.35fr] lg:gap-16"
+      className="mx-auto grid max-w-[1360px] gap-10 px-[var(--sw-pad)] py-16 md:py-28 lg:grid-cols-[1fr_1.35fr] lg:gap-16"
     >
-      <div data-reveal className="lg:sticky lg:top-28 lg:self-start">
+      <div data-reveal className="lg:sticky lg:top-24 lg:self-start">
         <p className="eyebrow">FAQs</p>
-        <h2 className="mt-5 text-[40px] font-medium md:text-[48px]">
+        <h2 className="mt-5 text-[38px] font-medium md:text-[52px]">
           Straight questions, straight answers.
         </h2>
         <p className="mt-5 max-w-md text-[16px] leading-[1.6] text-muted-foreground">
           Scope, trading platforms, data privacy, and ownership, all covered. Have another question?
           Add it below and leave your contact details on the next page.
         </p>
-        <form
-          onSubmit={submitQuestion}
-          className="mt-8 grid max-w-md grid-cols-[minmax(0,1fr)_auto] items-center rounded-xl border border-border bg-card p-1.5 pl-4 focus-within:border-foreground/30"
-        >
+        <form onSubmit={submitQuestion} className="sw-faq-form mt-8 max-w-md">
           <input
             value={question}
             onChange={(event) => {
@@ -69,32 +65,38 @@ export function FaqSection() {
             required
             aria-label="Ask Imperio a question"
             placeholder="Ask anything else…"
-            className="min-w-0 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
+            className="min-h-[48px] min-w-0 bg-transparent px-4 text-[15px] outline-none placeholder:text-muted-foreground"
           />
-          <Button type="submit" size="icon" variant="secondary" aria-label="Continue with question">
-            <ArrowRight className="size-4" />
-          </Button>
+          <button
+            type="submit"
+            aria-label="Continue with question"
+            className="sw-btn sw-solid sw-btn-sm min-h-[48px] shrink-0"
+          >
+            Ask <ArrowRight className="sw-arr size-4" />
+          </button>
         </form>
       </div>
-      <div className="border-t border-border">
+      <div className="border-t border-[var(--sw-ink)]">
         {homeFaqs.map(([q, a], i) => {
           const on = open.includes(i);
           return (
-            <div key={q} className="border-b border-border">
+            <div key={q} className="sw-faq-row border-b border-[var(--sw-rule)]" data-open={on || undefined}>
               <button
+                type="button"
+                aria-expanded={on}
                 onClick={() => setOpen(on ? open.filter((x) => x !== i) : [...open, i])}
-                className="flex w-full items-center justify-between py-6 text-left text-[18px] font-medium"
+                className="flex min-h-[56px] w-full items-center justify-between gap-4 py-5 text-left text-[17px] font-medium md:py-6 md:text-[18px]"
               >
-                {q}
+                <span>{q}</span>
                 <ChevronDown
-                  className={`size-4 shrink-0 transition-transform duration-500 ${on ? "rotate-180" : ""}`}
+                  className={`size-4 shrink-0 text-primary transition-transform duration-300 ${on ? "rotate-180" : ""}`}
                 />
               </button>
               <div
-                className={`grid transition-all duration-500 ${on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+                className={`grid transition-all duration-400 ${on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
               >
-                <p className="overflow-hidden pr-10 text-[16px] leading-[1.65] text-muted-foreground">
-                  <span className="block pb-7">{a}</span>
+                <p className="overflow-hidden pr-6 text-[15px] leading-[1.65] text-muted-foreground md:pr-10 md:text-[16px]">
+                  <span className="block pb-6">{a}</span>
                 </p>
               </div>
             </div>
@@ -109,20 +111,6 @@ export function FaqSection() {
 export function Booking() {
   return (
     <section id="contact" className="sw-arch-cta text-foreground">
-      <div className="ac-grid" aria-hidden="true">
-        <i className="ac-rule ac-rule-top" />
-        <span className="ac-col" />
-        <span className="ac-col" />
-        <span className="ac-col" />
-        <span className="ac-col" />
-        <i className="ac-rule ac-rule-bottom" />
-        <b className="ac-x" style={{ left: "25%", top: "0" }} />
-        <b className="ac-x" style={{ left: "50%", top: "0" }} />
-        <b className="ac-x" style={{ left: "75%", top: "0" }} />
-        <b className="ac-x" style={{ left: "25%", top: "100%" }} />
-        <b className="ac-x" style={{ left: "50%", top: "100%" }} />
-        <b className="ac-x" style={{ left: "75%", top: "100%" }} />
-      </div>
       <div className="ac-inner">
         <div className="ac-left">
           <p className="eyebrow">Free teardown &amp; scope</p>
@@ -173,14 +161,15 @@ const cols: [string, string[]][] = [
   ["Resources", ["Work", "Guardrails", "Start project brief", "FAQ"]],
   ["Company", ["About", "Engagements", "Process", "Client Login", "Contact"]],
 ];
+
 export function MegaFooter() {
   const path = useRouterState({ select: (state) => state.location.pathname });
   return (
     <footer id="about" className="ink bg-background text-foreground">
-      <div className="mx-auto max-w-[1300px] px-5 pt-16 pb-10 md:px-6 md:pt-20">
+      <div className="mx-auto max-w-[1360px] px-[var(--sw-pad)] pt-14 pb-10 md:pt-20">
         <div className="flex flex-wrap items-start justify-between gap-8">
           <div>
-            <p className="flex items-center gap-3 font-['Funnel_Display'] text-3xl font-semibold sw-footmark">
+            <p className="flex items-center gap-3 font-display text-3xl font-semibold sw-footmark">
               <BrandMark className="size-9" />
               <span className="sw-wordmark">
                 imperio<span className="text-primary">.</span>
@@ -192,41 +181,42 @@ export function MegaFooter() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <Button asChild variant="studio" size="lg" className="h-12 gap-2.5 px-5">
-              <a
-                href="https://app.imperioautomation.com/login"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Lock className="size-4 text-primary" />
-                Client Login
-                <ArrowUpRight className="size-4 text-muted-foreground" />
-              </a>
-            </Button>
-            <Button asChild size="lg" className="h-12">
-              <a href="/contact">
-                Get my free teardown <ArrowUpRight />
-              </a>
-            </Button>
+            <a
+              href="https://app.imperioautomation.com/login"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sw-btn sw-line"
+            >
+              <Lock className="size-4 text-primary" />
+              Client Login
+              <ArrowUpRight className="sw-arr size-4" />
+            </a>
+            <a href="/contact" className="sw-btn sw-solid">
+              Get my free teardown <ArrowUpRight className="sw-arr size-4" />
+            </a>
           </div>
         </div>
-        <div className="mt-16 grid gap-10 md:mt-20 md:grid-cols-[1.3fr_repeat(4,1fr)] md:gap-12">
-          <div className="space-y-8 text-[15px]">
-            <div className="flex flex-wrap gap-2">
-              {["You own the code", "Vendor terms reviewed"].map((b) => (
-                <span
-                  key={b}
-                  className="rounded-lg border border-border bg-card px-4 py-2.5 font-medium"
-                >
-                  {b}
-                </span>
+        <div className="mt-14 grid gap-10 md:mt-20 md:grid-cols-[1.3fr_repeat(4,1fr)] md:gap-12">
+          <div className="space-y-4 text-[14px]">
+            <ul className="space-y-2.5 text-muted-foreground">
+              {[
+                "You own all code & IP",
+                "Vendor retention terms reviewed",
+                "Isolated client deployments",
+              ].map((b) => (
+                <li key={b} className="flex items-center gap-2.5 font-medium text-foreground">
+                  <span className="sw-sq shrink-0" aria-hidden="true" />
+                  <span>{b}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
           {cols.map(([h, ls]) => (
             <div key={h} data-foot-col={h}>
-              <p className="font-medium">{h}</p>
-              <ul className="mt-5 space-y-3 text-[15px] text-muted-foreground">
+              <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted-foreground">
+                {h}
+              </p>
+              <ul className="mt-4 space-y-2.5 text-[15px] text-foreground/85">
                 {ls.map((l) => {
                   const target = linkFor(l, path);
                   const isExternal = target.startsWith("http");
@@ -235,7 +225,7 @@ export function MegaFooter() {
                       <a
                         href={target}
                         {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        className="transition-colors hover:text-foreground"
+                        className="inline-flex min-h-[36px] items-center transition-colors hover:text-primary"
                       >
                         {l}
                       </a>
@@ -246,7 +236,7 @@ export function MegaFooter() {
             </div>
           ))}
         </div>
-        <div className="mt-16 flex flex-wrap justify-between gap-4 border-t border-border pt-8 text-[13px] text-muted-foreground md:mt-20">
+        <div className="mt-14 flex flex-wrap justify-between gap-4 border-t border-[var(--sw-rule)] pt-7 text-[13px] text-muted-foreground md:mt-20">
           <span>© 2026 Imperio Automation. All rights reserved.</span>
           <span className="flex flex-wrap gap-x-5 gap-y-2.5">
             <a

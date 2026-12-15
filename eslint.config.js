@@ -15,6 +15,8 @@ export default tseslint.config(
       ".wrangler",
       ".lovable",
       ".playwright-cli",
+      ".aistudio/**",
+      "public/**",
       "src/routeTree.gen.ts",
     ],
   },

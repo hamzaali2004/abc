@@ -87,7 +87,7 @@ export function HalftoneWordmark({ text }: { text: string }) {
         // core illumination: dots closest to the pointer brighten and sharpen
         const dx = d.x - px,
           dy = (d.y - py) * 1.3;
-        const core = Math.exp(-(dx * dx + dy * dy) / ((PUSH_R * 0.8) * (PUSH_R * 0.8))) * energy;
+        const core = Math.exp(-(dx * dx + dy * dy) / (PUSH_R * 0.8 * (PUSH_R * 0.8))) * energy;
         heat = Math.max(heat, core);
         const grow = 1 + 0.22 * core;
         if (heat > 0.42) hot.push({ ...d, a: rMax * Math.sqrt(d.a) * (0.62 + 0.38 * heat) * grow });
@@ -129,7 +129,10 @@ export function HalftoneWordmark({ text }: { text: string }) {
         d.vy = (d.vy + SPRING * (ty - d.y)) * (1 - DAMP);
         d.x += d.vx;
         d.y += d.vy;
-        if (Math.abs(d.vx) + Math.abs(d.vy) > 0.01 || Math.abs(tx - d.x) + Math.abs(ty - d.y) > 0.05)
+        if (
+          Math.abs(d.vx) + Math.abs(d.vy) > 0.01 ||
+          Math.abs(tx - d.x) + Math.abs(ty - d.y) > 0.05
+        )
           moving = true;
       }
       draw();

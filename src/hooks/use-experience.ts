@@ -88,10 +88,9 @@ export function useExperience() {
       if (motion.matches || e.pointerType !== "mouse" || !(e.target instanceof Element)) return;
       const el = e.target.closest<HTMLElement>(".spot");
       if (!el) return;
-      const zoom = parseFloat(getComputedStyle(document.documentElement).zoom || "1") || 1;
       const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", `${(e.clientX - r.left) / zoom}px`);
-      el.style.setProperty("--my", `${(e.clientY - r.top) / zoom}px`);
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
     };
 
     const quote = document.querySelector<HTMLElement>("[data-quote]");

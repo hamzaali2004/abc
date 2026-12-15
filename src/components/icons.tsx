@@ -267,3 +267,17 @@ export const Heart = (p: P) => (
     <Dot cx={12} cy={13} r={1.2} />
   </svg>
 );
+export const RotateCcw = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9" />
+    <path d="M4.5 4.5V9H9" />
+    <Dot cx={12} cy={12} r={1.4} />
+  </svg>
+);
+export const Instagram = (p: P) => (
+  <svg {...base(p)}>
+    <rect x="3.5" y="3.5" width="17" height="17" rx="4" />
+    <circle cx="12" cy="12" r="4" />
+    <Dot cx={17.2} cy={6.8} r={1.2} />
+  </svg>
+);

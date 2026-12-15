@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 type Stock = "night" | "paper";
 const KEY = "imperio-stock";
 
-/** Night / Paper switch (Löyly's print stocks). Night is the default; the choice is remembered. */
+/** Night / Paper print stock switch. Night is default; choice persists cleanly. */
 export function StockSwitch() {
   const [stock, setStock] = useState<Stock>("night");
   useEffect(() => {
@@ -28,7 +28,7 @@ export function StockSwitch() {
       aria-label={`Switch to ${stock === "night" ? "paper" : "night"} mode`}
     >
       <span className="stock-moon" aria-hidden="true" />
-      <span>{stock === "night" ? "Paper" : "Night"}</span>
+      <span className="stock-label">{stock === "night" ? "Paper" : "Night"}</span>
     </button>
   );
 }

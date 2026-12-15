@@ -19,7 +19,9 @@
  */
 
 @theme inline {
-  --font-sans: "Geist", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-body-copy: var(--body-copy);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -150,9 +152,12 @@
   h1,
   h2,
   h3 {
-    letter-spacing: -0.01em;
-    font-family: "Funnel Display", system-ui, sans-serif;
+    letter-spacing: -0.025em;
+    font-family: var(--font-display);
   }
+}
+@utility font-display {
+  font-family: var(--font-display);
 }
 @keyframes marquee {
   to {
@@ -227,7 +232,8 @@
 }
 
 .font-mono {
-  font-family: var(--sw-font, "Helvetica Neue", Helvetica, Arial, sans-serif);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---- Experience layer ---- */
@@ -378,10 +384,10 @@ p {
   text-wrap: pretty;
 }
 /* Body prose is shared across every section; display and technical labels retain their hierarchy. */
-p:not(.eyebrow):not(.font-mono):not([class*="Funnel_Display"]):not(:has([data-count])) {
-  font-family: var(--font-sans) !important;
-  font-weight: var(--body-prose-weight, 440);
-  color: var(--body-copy) !important;
+:where(p:not(.eyebrow):not(.font-mono):not(.font-display):not(:has([data-count]))) {
+  font-family: var(--font-sans);
+  font-weight: var(--body-prose-weight, 450);
+  color: var(--body-copy);
   letter-spacing: var(--body-prose-tracking, 0);
 }
 .font-mono,
@@ -392,10 +398,10 @@ p:not(.eyebrow):not(.font-mono):not([class*="Funnel_Display"]):not(:has([data-co
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-family: var(--sw-font, "Helvetica Neue", Helvetica, Arial, sans-serif);
+  font-family: var(--font-mono);
   font-size: 12px;
-  text-transform: none;
-  letter-spacing: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   color: var(--muted-foreground);
 }
 .eyebrow::before {
@@ -637,22 +643,6 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  font-feature-settings: "ss01", "cv11";
-}
-@media (min-width: 1280px) and (max-width: 1399px) {
-  html:not(.vsl-render-mode) {
-    zoom: 1;
-  }
-}
-@media (min-width: 1400px) and (max-width: 1799px) {
-  html:not(.vsl-render-mode) {
-    zoom: 1.05;
-  }
-}
-@media (min-width: 1800px) {
-  html:not(.vsl-render-mode) {
-    zoom: 1.1;
-  }
 }
 .ink,
 .bg-card {
@@ -733,8 +723,8 @@ body {
   min-height: 44px;
   margin-inline: auto;
   padding: 4px 24px;
-  font-family: var(--sw-font, "Helvetica Neue", Helvetica, Arial, sans-serif);
-  font-size: 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   text-transform: none;
   letter-spacing: 0;
 }
@@ -816,10 +806,10 @@ body {
   align-items: center;
   gap: 12px;
   margin-bottom: 26px;
-  font-family: var(--sw-font, "Helvetica Neue", Helvetica, Arial, sans-serif);
+  font-family: var(--font-mono);
   font-size: 12px;
-  text-transform: none;
-  letter-spacing: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   color: var(--body-copy);
 }
 .hero-kicker-divider {
@@ -909,9 +899,9 @@ body {
   border: 0;
 }
 .hero-metric b {
-  font-family: "Funnel Display", sans-serif;
+  font-family: var(--font-display);
   font-size: 34px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -1111,7 +1101,7 @@ body {
 .blade-module-label,
 .blade-core-mark,
 .blade-live-label {
-  font-family: var(--sw-font, "Helvetica Neue", Helvetica, Arial, sans-serif);
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   text-rendering: geometricPrecision;
 }
@@ -1466,9 +1456,9 @@ body {
 }
 .blade-core-mark {
   fill: var(--foreground);
-  font-family: "Funnel Display", sans-serif;
+  font-family: var(--font-display);
   font-size: 53px;
-  letter-spacing: -0.08em;
+  letter-spacing: -0.06em;
 }
 .blade-core-mark tspan {
   fill: var(--primary);
@@ -1520,9 +1510,9 @@ body {
   gap: 12px;
   border-top: 1px solid var(--border);
   padding-top: 10px;
-  font-family: var(--sw-font, "Helvetica Neue", Helvetica, Arial, sans-serif);
+  font-family: var(--font-mono);
   font-size: 12px;
-  letter-spacing: 0;
+  letter-spacing: 0.04em;
   color: var(--muted-foreground);
 }
 .engine-readout-index {
@@ -1699,7 +1689,7 @@ body {
     content: " ";
   }
   .mobile-refined .hero-kicker {
-    font-size: 9.5px;
+    font-size: 11.5px;
     gap: 8px;
     margin-bottom: 22px;
   }
@@ -1738,7 +1728,7 @@ body {
     font-size: 24px;
   }
   .mobile-refined .hero-metric > span {
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.4;
   }
   .mobile-refined .marble-hero .hero-grid {
@@ -1772,8 +1762,8 @@ body {
     right: 0;
     bottom: 0;
     padding-top: 8px;
-    font-size: 7.5px;
-    letter-spacing: 0.08em;
+    font-size: 11px;
+    letter-spacing: 0.04em;
   }
   .mobile-refined .blade-packet {
     stroke-width: 2.2;
@@ -1886,11 +1876,11 @@ body {
 @media (max-width: 639px) {
   .attention-inner {
     justify-content: flex-start;
-    gap: 6px;
-    min-height: 36px;
+    gap: 8px;
+    min-height: 44px;
     padding-inline: 16px;
-    font-size: 9.5px;
-    letter-spacing: 0.06em;
+    font-size: 12px;
+    letter-spacing: 0.01em;
   }
   .attention-detail {
     display: none;
@@ -2137,18 +2127,18 @@ body {
   .mobile-refined .fv-index {
     top: 12px;
     right: 12px;
-    font-size: 8px;
+    font-size: 11px;
   }
   .mobile-refined .fv-identity {
     inset-inline: 12px;
     bottom: 12px;
   }
   .mobile-refined .fv-identity h3 {
-    font-size: 12px;
+    font-size: 14px;
   }
   .mobile-refined .fv-identity .font-mono {
-    font-size: 7px;
-    letter-spacing: 0.06em;
+    font-size: 11px;
+    letter-spacing: 0.04em;
   }
   .mobile-refined #work > div:last-child {
     margin-top: 24px;
@@ -2483,7 +2473,7 @@ body {
   border: 1px solid var(--integration-line);
   background: var(--integration-black);
   border-radius: 8px;
-  font-family: "Funnel Display", sans-serif;
+  font-family: var(--font-display);
   font-size: 27px;
   transition:
     border-color 0.25s,
@@ -2495,7 +2485,7 @@ body {
 }
 .integration-core-caption {
   margin-top: 10px;
-  font-family: var(--sw-font, "Helvetica Neue", Helvetica, Arial, sans-serif);
+  font-family: var(--font-mono);
   font-size: 12px;
   color: var(--muted-foreground);
 }
@@ -2562,21 +2552,21 @@ body::after {
 @media (max-width: 767px) {
   .mobile-refined .integration-node.signature-button {
     padding: 0 7px;
-    font-size: 10px;
+    font-size: 11px;
     height: 44px;
     min-width: 45px;
   }
   .integration-core {
-    width: 76px;
-    height: 70px;
+    width: 84px;
+    height: 76px;
     font-size: 17px;
   }
   .integration-core-caption {
-    font-size: 5px;
+    font-size: 10px;
     margin-top: 6px;
   }
   .integration-status {
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.6;
   }
   .integration-pulse {
@@ -3068,7 +3058,7 @@ h3 {
   font-size: 29px;
 }
 .integration-core-caption {
-  font-size: 8px;
+  font-size: 11px;
   margin-top: 13px;
 }
 .integration-core[data-active="true"] {
@@ -3094,9 +3084,9 @@ h3 {
     background-size: 28px 28px;
   }
   .mobile-refined .integration-node.signature-button {
-    width: 68px;
+    width: 72px;
     height: 52px;
-    padding: 5px 3px;
+    padding: 5px 4px;
     gap: 4px;
     flex-direction: column;
     justify-content: center;
@@ -3111,7 +3101,7 @@ h3 {
     height: 19px;
   }
   .integration-tool-name {
-    font-size: 9px;
+    font-size: 11px;
     line-height: 1;
   }
   .integration-node-led {
@@ -3120,7 +3110,7 @@ h3 {
     right: 6px;
   }
   .integration-core {
-    width: 92px;
+    width: 96px;
     height: 100px;
   }
   .integration-core .integration-core-mark {
@@ -3132,7 +3122,7 @@ h3 {
     font-size: 20px;
   }
   .integration-core-caption {
-    font-size: 5px;
+    font-size: 10px;
     margin-top: 9px;
   }
   .integration-route .integration-pulse {
@@ -3349,17 +3339,7 @@ h3 {
 #client-clips .cw-pulse {
   width: 7px;
   height: 7px;
-  border-radius: 50%;
   background: var(--primary, #ff5700);
-  animation: cw-pulse 2.4s ease-out infinite;
-}
-@keyframes cw-pulse {
-  0% {
-    box-shadow: 0 0 0 0 oklch(0.7 0.19 40 / 0.6);
-  }
-  100% {
-    box-shadow: 0 0 0 10px oklch(0.7 0.19 40 / 0);
-  }
 }
 #client-clips .cw-stage {
   position: relative;
@@ -3506,21 +3486,21 @@ h3 {
   color: #f4f1ec;
 }
 #client-clips .cw-crole {
-  font-family: var(--sw-font-mono, ui-monospace, "SF Mono", Menlo, monospace);
-  font-size: 10px;
-  letter-spacing: 0.16em;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: oklch(0.96 0.005 80 / 0.55);
+  color: oklch(0.96 0.005 80 / 0.65);
 }
 #client-clips .cw-ig {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   margin-top: 4px;
-  padding: 5px 10px 5px 8px;
+  padding: 6px 11px 6px 9px;
   border-radius: 999px !important;
-  font-family: var(--sw-font-mono, ui-monospace, "SF Mono", Menlo, monospace);
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 12px;
   letter-spacing: 0.02em;
   color: oklch(0.96 0.005 80 / 0.8);
   background: oklch(1 0 0 / 0.06) !important;
@@ -3687,24 +3667,24 @@ h3 {
   animation: cw-rise 1s var(--cw-ease) both;
 }
 #client-clips .cw-index {
-  font-family: var(--sw-font-mono, ui-monospace, "SF Mono", Menlo, monospace);
-  font-size: 11px;
-  letter-spacing: 0.2em;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
   color: var(--primary, #ff5700);
 }
 #client-clips .cw-index span {
-  color: oklch(0.96 0.005 80 / 0.35);
+  color: oklch(0.96 0.005 80 / 0.45);
 }
 #client-clips .cw-name {
   margin-top: 16px;
 }
 #client-clips .cw-role {
   margin-top: 12px;
-  font-family: var(--sw-font-mono, ui-monospace, "SF Mono", Menlo, monospace);
-  font-size: 11px;
-  letter-spacing: 0.16em;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: oklch(0.96 0.005 80 / 0.55);
+  color: oklch(0.96 0.005 80 / 0.65);
 }
 #client-clips .cw-quote {
   margin-top: 24px;
@@ -3973,10 +3953,10 @@ button:disabled,
   top: 16px;
   right: 16px;
   z-index: 3;
-  color: oklch(1 0 0 / 62%);
-  font-family: var(--sw-font, "Helvetica Neue", Helvetica, Arial, sans-serif);
+  color: oklch(1 0 0 / 72%);
+  font-family: var(--font-mono);
   font-size: 12px;
-  letter-spacing: 0;
+  letter-spacing: 0.04em;
 }
 .fv-scrim {
   pointer-events: none;
@@ -3994,7 +3974,7 @@ button:disabled,
   padding-top: 22px;
   border-top: 1px solid oklch(1 0 0 / 12%);
   color: var(--muted-foreground);
-  font-family: "Funnel Display", sans-serif;
+  font-family: var(--font-display);
   font-size: 19px;
   line-height: 1.45;
   letter-spacing: -0.015em;
@@ -4034,9 +4014,9 @@ button:disabled,
   gap: 18px;
   margin-bottom: 24px;
   color: var(--muted-foreground);
-  font-family: var(--sw-font, "Helvetica Neue", Helvetica, Arial, sans-serif);
+  font-family: var(--font-mono);
   font-size: 12px;
-  letter-spacing: 0;
+  letter-spacing: 0.04em;
   text-transform: none;
 }
 .process-console-label {
@@ -4182,7 +4162,7 @@ button:disabled,
     border: 1px solid color-mix(in oklab, var(--border) 100%, transparent);
     background: color-mix(in oklab, var(--card) 85%, transparent);
     color: color-mix(in oklab, var(--muted-foreground) 75%, transparent);
-    font-size: 9px;
+    font-size: 11px;
     transition:
       color 0.35s ease,
       border-color 0.35s ease,
@@ -4383,7 +4363,7 @@ button:disabled,
   }
   .process-console {
     margin-bottom: 14px;
-    font-size: 9px;
+    font-size: 12px;
   }
   .process-card {
     border-radius: 14px;
@@ -4832,7 +4812,6 @@ button:disabled,
   }
 }
 
-
 /* Paper mode: the floating navigation sits on a clean paper surface instead of a grey glass wash. */
 [data-stock="paper"] .nav-bar,
 [data-stock="paper"] .nav-bar > div,
@@ -4841,192 +4820,52 @@ button:disabled,
   background-color: color-mix(in oklab, var(--background) 92%, transparent) !important;
 }
 
+/* Mobile hero keeps clean vertical rhythm without blank 260px voids */
 @media (max-width: 767px) {
   .hero-m .engine-blade {
-    display: none !important;
+    display: none;
   }
   .sw-hero {
-    padding-bottom: 260px;
+    padding-bottom: 48px;
   }
 }
 
-/* Phones: Services keeps its rows and drops the illustrative run card; Integrations shows the first six systems. */
+/* Phones: keep interactive controls, integrations, tiers, and footer links accessible cleanly */
 @media (max-width: 767px) {
   #services .sw-run {
-    display: none !important;
+    min-height: 0 !important;
+    padding: 20px !important;
   }
-  #integrations ul.sw-int-col > li:nth-child(n + 4) {
-    display: none !important;
+  #services .sw-run-rows .word {
+    padding: 12px 0;
   }
-}
-
-/* Phones: Work keeps each blueprint's copy and action; the illustrative plate and spec list move to desktop. */
-@media (max-width: 767px) {
-  #work .sw-bp-plate,
-  #work .sw-bp-dl {
-    display: none !important;
-  }
-}
-
-/* Phones: Engagements keeps each tier's price, note, first two inclusions and its action. */
-@media (max-width: 767px) {
-  #engagements .sw-pdetail,
-  #engagements .sw-plan-dots {
-    display: none !important;
-  }
-  #engagements .sw-plan ul li:nth-child(n + 3) {
-    display: none !important;
-  }
-}
-
-/* Phones: footer keeps three links per column, and the full Company column (Client Login, Contact). */
-@media (max-width: 767px) {
-  #about .grid.gap-10 > div:nth-child(-n + 3) li:nth-child(n + 4) {
-    display: none !important;
-  }
-}
-
-/* Phones: Process keeps its four steps (tabs and copy); the bus console moves to desktop.
-   Client clips: a tighter stage so the founder, the quote and the action fit one screen. */
-@media (max-width: 767px) {
-  #process .process-console,
-  #process .process-console-label {
-    display: none !important;
+  #work .sw-bp-plate {
+    display: none;
   }
   #client-clips .cw-stage {
-    height: 440px;
+    height: 420px;
     margin-top: 8px;
   }
   #client-clips .cw-card {
-    --cw-w: 200px;
-    --cw-gap: 150px;
+    --cw-w: 210px;
+    --cw-gap: 155px;
   }
   #client-clips .cw-copy {
     margin-top: 24px;
   }
-}
-
-/* Phones: the orchestration card in Integrations and the duplicate "talk to us" link in Engagements
-   (the floating action already covers both) move to desktop. */
-@media (max-width: 767px) {
-  #integrations .sw-int-core {
-    display: none !important;
+  #client-clips .cw-crole,
+  #client-clips .cw-ig,
+  #client-clips .cw-ig-count,
+  #client-clips .cw-role {
+    font-size: 12px !important;
   }
-  #engagements .sw-ptop .sw-line {
-    display: none !important;
+  #client-clips .cw-arrow {
+    width: 44px !important;
+    min-width: 44px;
   }
-}
-
-/* Phones: Services and Work open on their headline and cards; the intro paragraph moves to desktop. */
-@media (max-width: 767px) {
-  #services .sw-ptop-intro,
-  #work .sw-ptop-intro {
-    display: none !important;
+  #client-clips .cw-ig {
+    min-height: 44px;
   }
-}
-
-/* Phones: the footer's intro sentence repeats the brand line above it. */
-@media (max-width: 767px) {
-  #about .sw-footmark ~ p {
-    display: none !important;
-  }
-}
-
-/* Phones: the Infrastructure Partner tier shows its price and action; its inclusion list moves to desktop. */
-@media (max-width: 767px) {
-  #engagements .sw-plan:nth-child(3) ul {
-    display: none !important;
-  }
-}
-
-/* Phones, sauna system: one type scale (heavy, tight headlines), one section rhythm, a halftone band between sections,
-   hairline rules instead of boxes. */
-@media (max-width: 767px) {
-  #services,
-  #work,
-  #process,
-  #integrations,
-  #engagements,
-  #contact {
-    padding-top: 56px !important;
-    padding-bottom: 56px !important;
-  }
-  #services::before,
-  #work::before,
-  #process::before,
-  #integrations::before,
-  #engagements::before,
-  #contact::before {
-    content: "";
-    display: block;
-    height: 36px;
-    margin: -56px -20px 40px;
-    background: radial-gradient(circle, var(--sw-accent, #ff5700) 1.6px, transparent 2px) 0 0 / 9px 9px;
-    -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent);
-    mask-image: linear-gradient(to bottom, #000 30%, transparent);
-    opacity: 0.85;
-  }
-  #services h2,
-  #work h2,
-  #process h2,
-  #integrations h2,
-  #engagements h2,
-  #contact h2,
-  #client-clips .cw-title {
-    font-weight: 700 !important;
-    font-size: 40px !important;
-    line-height: 0.92 !important;
-    letter-spacing: -0.055em !important;
-    text-wrap: balance;
-  }
-  #services .eyebrow,
-  #work .eyebrow,
-  #process .eyebrow,
-  #integrations .eyebrow,
-  #engagements .eyebrow,
-  #contact .eyebrow,
-  #client-clips .eyebrow {
-    font-family: var(--sw-font-mono, ui-monospace, "SF Mono", Menlo, monospace);
-    font-size: 11px;
-    letter-spacing: 0.16em;
-  }
-}
-
-/* Phones, sauna rows: Work blueprints and Engagements tiers are flat hairline rows, not boxes. */
-@media (max-width: 767px) {
-  #work .sw-bp {
-    background: transparent !important;
-    box-shadow: none !important;
-    border: 0 !important;
-    border-top: 1px solid var(--sw-rule, rgba(13, 13, 13, 0.14)) !important;
-    padding: 28px 0 !important;
-  }
-  #engagements .sw-plan {
-    background: transparent !important;
-    box-shadow: none !important;
-    border: 0 !important;
-    border-top: 1px solid var(--sw-rule, rgba(13, 13, 13, 0.14)) !important;
-    padding: 28px 0 !important;
-  }
-  #engagements .sw-plan[data-feat] {
-    margin-inline: 0 !important;
-    padding-inline: 0 !important;
-  }
-  #engagements .sw-plan h3 {
-    font-weight: 700;
-    letter-spacing: -0.03em;
-  }
-}
-
-/* Phones: Process shows its step tabs; the duplicate progress dots move to desktop. */
-@media (max-width: 767px) {
-  #process .process-copy-pips {
-    display: none !important;
-  }
-}
-
-/* Phones: a slightly tighter section rhythm (48px) to keep the page under 9,000px. */
-@media (max-width: 767px) {
   #services,
   #work,
   #process,
@@ -5036,10 +4875,68 @@ button:disabled,
     padding-top: 48px !important;
     padding-bottom: 48px !important;
   }
-}
-
-/* Phones: fix list from the audit. Touch targets reach 44px; no text under 12px; the links inside rows are full-height taps. */
-@media (max-width: 767px) {
+  #services::before,
+  #work::before,
+  #process::before,
+  #integrations::before,
+  #engagements::before,
+  #contact::before {
+    content: "";
+    display: block;
+    height: 28px;
+    margin: -48px calc(var(--sw-pad) * -1) 32px;
+    background: radial-gradient(circle, var(--sw-accent, #ff5700) 1.5px, transparent 2px) 0 0 / 9px
+      9px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent);
+    mask-image: linear-gradient(to bottom, #000 30%, transparent);
+    opacity: 0.72;
+  }
+  #services h2,
+  #work h2,
+  #process h2,
+  #integrations h2,
+  #engagements h2,
+  #contact h2,
+  #client-clips .cw-title {
+    font-weight: 700 !important;
+    font-size: 36px !important;
+    line-height: 1.06 !important;
+    letter-spacing: -0.03em !important;
+    text-wrap: balance;
+  }
+  #services .eyebrow,
+  #work .eyebrow,
+  #process .eyebrow,
+  #integrations .eyebrow,
+  #engagements .eyebrow,
+  #contact .eyebrow,
+  #client-clips .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+  #work .sw-bp,
+  #engagements .sw-plan {
+    border: 0 !important;
+    border-top: 1px solid var(--sw-rule, rgba(13, 13, 13, 0.14)) !important;
+    padding: 28px 0 !important;
+  }
+  #work .sw-bp {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  #engagements .sw-plan:not([data-feat]) {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  #engagements .sw-plan[data-feat] {
+    padding: 28px 20px !important;
+    border-top: 0 !important;
+  }
+  #engagements .sw-plan h3 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
   .sw-hero .hero-m-proof dd,
   #integrations .sw-int-out,
   #integrations .sw-int-name,
@@ -5048,14 +4945,27 @@ button:disabled,
   #about a {
     font-size: 13px !important;
   }
+  .sw-hero .hero-m-proof dd {
+    color: color-mix(in oklab, var(--foreground) 78%, transparent) !important;
+  }
+  .sw-hero .hero-m-proof dt {
+    font-size: 22px;
+  }
   #services a,
   #work a,
   #engagements a,
   #integrations a,
-  #process a {
+  #process a,
+  .attention-link,
+  .sw-nav a,
+  .nav-bar a,
+  .nav-bar button {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+  }
+  .nav-bar button {
+    min-width: 44px;
   }
   .sw-hero .sw-kicker,
   .hero-kicker {
@@ -5063,81 +4973,12 @@ button:disabled,
     display: flex;
     align-items: center;
   }
-  .sw-nav a,
-  .nav-bar a,
-  .nav-bar button {
-    min-height: 44px;
-    min-width: 44px;
-    display: inline-flex;
-    align-items: center;
-  }
-  .sw-hero .hero-m-proof dt {
-    font-size: 22px;
-  }
-}
-
-/* Phones: second audit pass. Carousel arrows 44px wide, Instagram chip and top-bar link 44px tall,
-   footer links 32px rows (AA minimum 24px; full 44px rows would make the footer longer than the page). */
-@media (max-width: 767px) {
-  #client-clips .cw-arrow {
-    width: 44px !important;
-    min-width: 44px;
-  }
-  #client-clips .cw-ig {
-    min-height: 44px;
-  }
-  .sw-top a,
-  .sw-topbar a,
-  [class*="announce"] a {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
+  #about .grid.gap-10 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 28px 20px;
   }
   #about a {
-    padding-block: 8px;
-    display: inline-block;
-  }
-}
-
-/* Phones: last audit items. Top-bar link is a 44px tap target; tags are 13px; footer rows 30px (above the 24px minimum). */
-@media (max-width: 767px) {
-  .attention-link {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-  }
-  #services [class*="tag-"],
-  #work [class*="tag-"],
-  #engagements [class*="tag-"],
-  #integrations [class*="tag-"] {
-    font-size: 13px !important;
-    line-height: 1.2;
-  }
-  #about a {
-    padding-block: 5px;
-  }
-}
-
-/* Phones: clip captions at 12px minimum; the carousel stage 20px shorter to keep the page under 9,000px. */
-@media (max-width: 767px) {
-  #client-clips .cw-crole,
-  #client-clips .cw-ig,
-  #client-clips .cw-ig-count {
-    font-size: 12px !important;
-  }
-  #client-clips .cw-stage {
-    height: 420px;
-  }
-}
-
-/* Phones, final pass: captions 12px; footer rows 44px (Resources column hidden on phones, its links are in the nav and page);
-   the floating action is a compact 44px pill so it never dominates the screen. */
-@media (max-width: 767px) {
-  #client-clips .cw-role {
-    font-size: 12px !important;
-  }
-  #about a {
-    padding-block: 12px;
+    padding-block: 10px;
     min-height: 44px;
     display: inline-flex;
     align-items: center;
@@ -5147,56 +4988,13 @@ button:disabled,
     font-size: 14px;
     padding-inline: 16px;
   }
-}
-
-/* Phones: the Resources footer column repeats the navigation and is hidden to keep the footer short. */
-@media (max-width: 767px) {
-  #about .grid.gap-10 > div:nth-child(3) {
-    display: none !important;
-  }
-}
-
-/* Phones, UI pass: footer shows Services and Company only; its repeated buttons go. Proof labels get real contrast. */
-@media (max-width: 767px) {
-  #about [data-foot-col="Resources"],
-  #about [data-foot-col="Solutions"] {
-    display: none !important;
-  }
-  #about .sw-btn {
-    display: none !important;
-  }
-  .sw-hero .hero-m-proof dd {
-    color: color-mix(in oklab, var(--foreground) 78%, transparent) !important;
-  }
-}
-
-/* Phones: the footer's top buttons and trust chips repeat the page; they stay on desktop. */
-@media (max-width: 767px) {
-  #about a.h-12,
-  #about .space-y-8 > .flex-wrap {
-    display: none !important;
-  }
-}
-
-/* Phones, review pass: Work's action gets air below its paragraph; Process starts at the same top edge as the other sections. */
-@media (max-width: 767px) {
   #work .sw-bp .sw-btn {
     margin-top: 24px;
   }
   #process > div:first-child {
     padding-top: 0 !important;
   }
-}
-
-/* Phones: the Process illustration is decorative; it moves to desktop so the step copy leads. */
-@media (max-width: 767px) {
-  #process svg.sw-art {
-    display: none !important;
-  }
-}
-
-/* Phones: hide the illustration's frame too, so no empty box is left in the Process card. */
-@media (max-width: 767px) {
+  #process svg.sw-art,
   #process div:has(> svg.sw-art) {
     display: none !important;
   }

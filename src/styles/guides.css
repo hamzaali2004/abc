@@ -28,7 +28,7 @@
 }
 .guide-copy li::marker {
   color: var(--primary);
-  font-family: var(--sw-font, "Helvetica Neue", Helvetica, Arial, sans-serif);
+  font-family: var(--font-mono);
 }
 .guide-copy strong {
   color: var(--foreground);
@@ -54,7 +54,7 @@
   line-height: 1.8;
 }
 .guide-copy code {
-  font-family: "Geist Mono", monospace;
+  font-family: var(--font-mono);
   color: var(--foreground);
 }
 .guide-copy :not(pre) > code {

@@ -392,12 +392,19 @@ export function VslShowcase() {
       ref={sectionRef}
       id="film"
       aria-label="Imperio product film"
-      className="bg-background py-20 md:py-28"
+      className="sw-film-sec bg-background py-14 md:py-24"
     >
       <div
         data-cinema={!renderMode && !isFullscreen ? "aperture" : undefined}
-        className="cinema-aperture mx-auto max-w-[1300px] px-0 md:px-6"
+        className="cinema-aperture mx-auto max-w-[1360px] px-[var(--sw-pad)]"
       >
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--sw-rule)] pb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+          <span className="flex items-center gap-2 text-foreground">
+            <span className="inline-block size-1.5 bg-primary" aria-hidden="true" />
+            00 / Infrastructure Briefing Film
+          </span>
+          <span>0:42 · MT5, TradeLocker &amp; Private Core</span>
+        </div>
         <div
           ref={frameRef}
           onPointerDown={(e) => {
@@ -418,7 +425,7 @@ export function VslShowcase() {
           className={
             renderMode || isFullscreen
               ? "fixed inset-0 z-[9999] overflow-hidden bg-[#000000]"
-              : "group relative aspect-video w-full cursor-pointer overflow-hidden border-y border-white/10 bg-[#000000] md:rounded-[20px] md:border"
+              : "group relative aspect-video w-full cursor-pointer overflow-hidden border border-[var(--sw-rule)] bg-[#000000]"
           }
         >
           <div
@@ -539,7 +546,7 @@ export function VslShowcase() {
                         <Pause className="size-3.5 fill-current" />
                       )}
                     </button>
-                    <div className="flex min-w-0 items-center gap-1.5 font-mono text-[10px] tabular-nums tracking-[0.02em] text-white/85 sm:gap-2 sm:text-[11px]">
+                    <div className="flex min-w-0 items-center gap-1.5 font-mono text-[11px] tabular-nums tracking-[0.02em] text-white/85 sm:gap-2">
                       <span className="shrink-0 whitespace-nowrap">
                         {formatSec(elapsedMs)} <span className="text-white/40">/ 0:42</span>
                       </span>

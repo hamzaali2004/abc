@@ -119,7 +119,7 @@ function EngineeringHubPage() {
                     role="tab"
                     aria-selected={selected}
                     onClick={() => setActiveTab(tab)}
-                    className={`rounded-lg border px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors ${
+                    className={`min-h-[40px] rounded-lg border px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors ${
                       selected
                         ? "border-primary bg-primary/15 text-primary"
                         : "border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground"
@@ -191,13 +191,15 @@ function EngineeringHubPage() {
                     </div>
 
                     <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
-                      <div className="flex flex-wrap gap-2">
-                        {tool.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-md border border-border bg-background/60 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground"
-                          >
-                            {tag}
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
+                        {tool.tags.map((tag, tagIdx) => (
+                          <span key={tag} className="inline-flex items-center gap-2">
+                            {tagIdx > 0 && (
+                              <span aria-hidden="true" className="text-border">
+                                /
+                              </span>
+                            )}
+                            <span>{tag}</span>
                           </span>
                         ))}
                       </div>
@@ -242,7 +244,7 @@ function EngineeringHubPage() {
                       <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-primary">
                         {String(guide.number).padStart(2, "0")} / {guide.eyebrow}
                       </span>
-                      <span className="rounded-md border border-border bg-background/70 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground">
+                      <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
                         {guide.category}
                       </span>
                     </div>
@@ -255,13 +257,15 @@ function EngineeringHubPage() {
                   </div>
 
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-                    <div className="flex flex-wrap gap-1.5">
-                      {guide.platformTags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded border border-border bg-background/50 px-2 py-0.5 font-mono text-[10px] text-muted-foreground"
-                        >
-                          {tag}
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-muted-foreground">
+                      {guide.platformTags.map((tag, tagIdx) => (
+                        <span key={tag} className="inline-flex items-center gap-2">
+                          {tagIdx > 0 && (
+                            <span aria-hidden="true" className="text-border">
+                              ·
+                            </span>
+                          )}
+                          <span>{tag}</span>
                         </span>
                       ))}
                     </div>

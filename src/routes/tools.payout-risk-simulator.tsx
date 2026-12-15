@@ -334,7 +334,7 @@ function PayoutRiskSimulatorPage() {
                   setKyc(preset.kyc);
                   setAutoCap(preset.autoCap);
                 }}
-                className="rounded-lg border border-border bg-card px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.1em] text-foreground transition-colors hover:border-primary hover:text-primary"
+                className="min-h-[40px] rounded-lg border border-border bg-card px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.1em] text-foreground transition-colors hover:border-primary hover:text-primary"
               >
                 {preset.name}
               </button>
@@ -441,7 +441,7 @@ function PayoutRiskSimulatorPage() {
                     key={val}
                     type="button"
                     onClick={() => setKyc(val)}
-                    className={`rounded-lg border py-2 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors ${
+                    className={`min-h-[40px] rounded-lg border py-2 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors ${
                       kyc === val
                         ? "border-primary bg-primary/15 text-primary"
                         : "border-border bg-background/50 text-muted-foreground hover:text-foreground"
@@ -461,10 +461,10 @@ function PayoutRiskSimulatorPage() {
           >
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
                   Composite Risk Score
                 </p>
-                <p className="mt-1 font-['Funnel_Display'] text-4xl font-medium text-white tabular-nums">
+                <p className="mt-1 font-display text-4xl font-medium text-foreground tabular-nums">
                   {evaluation.boundedScore}
                   <span className="ml-1 text-lg text-muted-foreground">/ 100</span>
                 </p>
@@ -494,7 +494,7 @@ function PayoutRiskSimulatorPage() {
                       <p className="mt-0.5 text-xs text-muted-foreground">{item.detail}</p>
                     </div>
                     <span
-                      className={`shrink-0 rounded border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] ${badge}`}
+                      className={`shrink-0 rounded border px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] ${badge}`}
                     >
                       {item.status}
                     </span>
@@ -505,13 +505,13 @@ function PayoutRiskSimulatorPage() {
 
             <div className="overflow-hidden rounded-[14px] border border-border bg-background/60">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-2.5">
-                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
                   Simulated VPC Audit Payload
                 </span>
                 <button
                   type="button"
                   onClick={copyPayload}
-                  className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-primary hover:underline"
+                  className="inline-flex min-h-[32px] items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-primary hover:underline"
                 >
                   {copiedJson ? (
                     <>
@@ -523,7 +523,7 @@ function PayoutRiskSimulatorPage() {
                   )}
                 </button>
               </div>
-              <pre className="overflow-x-auto p-4 font-mono text-[11px] leading-[1.65] text-foreground">
+              <pre className="overflow-x-auto p-4 font-mono text-[12px] leading-[1.65] text-foreground">
                 <code>{jsonString}</code>
               </pre>
             </div>

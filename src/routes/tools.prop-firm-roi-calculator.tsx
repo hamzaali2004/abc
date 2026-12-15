@@ -256,10 +256,10 @@ function PropFirmRoiCalculatorPage() {
             className="space-y-5 rounded-[20px] border border-border bg-card p-6 md:p-8 lg:sticky lg:top-24"
           >
             <div className="rounded-[16px] border border-primary/35 bg-primary/10 p-6">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-primary">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-primary">
                 Projected Monthly Impact
               </p>
-              <p className="mt-2 font-['Funnel_Display'] text-4xl font-medium text-white md:text-5xl">
+              <p className="mt-2 font-display text-4xl font-medium text-foreground tabular-nums md:text-5xl">
                 {usd.format(metrics.totalMonthlyImpactUsd)}
                 <span className="ml-2 text-lg font-normal text-muted-foreground">/ month</span>
               </p>
@@ -293,7 +293,7 @@ function PropFirmRoiCalculatorPage() {
             </div>
 
             <div className="rounded-xl border border-border bg-background/40 p-4 text-[13px] leading-[1.6] text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-primary">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-primary">
                 <ShieldCheck className="size-3.5" />
                 Conservative formula model
               </span>
@@ -385,7 +385,7 @@ function OutputRow({ label, meta, value }: { label: string; meta: string; value:
         <p className="text-sm font-medium text-foreground">{label}</p>
         <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">{meta}</p>
       </div>
-      <span className="shrink-0 font-['Funnel_Display'] text-lg font-medium text-white tabular-nums">
+      <span className="shrink-0 font-display text-lg font-medium text-foreground tabular-nums">
         {value}
       </span>
     </div>
