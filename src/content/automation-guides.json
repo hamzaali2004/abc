@@ -1,0 +1,1304 @@
+[
+  {
+    "number": 1,
+    "slug": "/integrations/cfd-prop-firms-payout-audit",
+    "title": "CFD Prop Firms: Automated Payout Audits & Support",
+    "description": "CFD Prop Firms automate MT5 and TradeLocker payout pre-audits, IP overlap scans, drawdown math checks, and 24/7 Discord rulebook support.",
+    "key": "cfd-prop-firms-payout-audit",
+    "industry": "CFD Prop Firms",
+    "h1": "Automated payout pre-audits and trader support for CFD prop firms",
+    "tools": "MT5; TradeLocker, Postgres, Discord, Sumsub",
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "body": "CFD prop firms can route every payout request through a private server audit before a human reviewer ever opens a trade log. Deterministic SQL queries check daily drawdown math, news-window fills, IP subnet overlaps, and synced copy-trade entries across MT5 and TradeLocker in under 200ms. Clean payouts under your firm cap auto-clear, while high-risk requests pause for one-click Risk Lead sign-off."
+      },
+      {
+        "heading": "The industry-specific problem",
+        "body": "High-volume CFD evaluations generate thousands of weekly support tickets and hundreds of payout reviews around NFP and CPI drops. Risk analysts waste hours manually exporting CSV trade logs and cross-referencing IP spreadsheets while honest traders wait days for settlements."
+      },
+      {
+        "heading": "Step-by-step workflow",
+        "body": "1. Receive the withdrawal webhook from your prop dashboard when a funded trader requests settlement.\n2. Pull full deal history and equity snapshots from MT5 Manager API or TradeLocker inside your isolated VPC.\n3. Run deterministic rules for balance-based and equity-based drawdown, news timestamps, and 400ms copy-trade matches against active accounts.\n4. Verify Sumsub green status and cardholder name alignment against Stripe or crypto settlement records.\n5. Post a clean audit card into your private Slack risk channel for Risk Lead approval or instant settlement release."
+      },
+      {
+        "heading": "Visual workflow",
+        "body": "```text\nPayout request -> MT5/TradeLocker history pull -> Deterministic SQL gate\n  flag triggered -> Risk Lead Slack card (IP, copy-trade, drawdown evidence)\n  clean & under cap -> Auto-approve settlement queue\n```"
+      },
+      {
+        "heading": "Specific configuration example",
+        "body": "This isolated worker payload evaluates deterministic funded-account checks inside your own infrastructure.\n\n```json\n{\n  \"account_login\": \"MT5-884920\",\n  \"payout_usd\": 4200,\n  \"max_daily_dd_pct\": 2.1,\n  \"matched_ip_logins\": 0,\n  \"synced_entries_400ms\": 0,\n  \"kyc_status\": \"verified\",\n  \"decision\": \"HOLD_RISK_LEAD\"\n}\n```"
+      },
+      {
+        "heading": "Outcome to measure",
+        "body": "Track median time from payout click to Risk Lead review, manual risk hours saved per payout batch, and prevented multi-account group abuse."
+      },
+      {
+        "heading": "Compared with manual work or other tools",
+        "body": "Generic no-code zaps expose sensitive trader PII to third-party SaaS queues and struggle to process 50,000 deal rows safely. Private VPC workers keep every ledger row on your own servers."
+      },
+      {
+        "heading": "Work with Imperio Automation",
+        "body": "Send Imperio your prop dashboard stack and payout rules for a written architecture plan and fixed quote within 24 hours."
+      },
+      {
+        "heading": "Frequently asked questions",
+        "body": "**Does the system reject funded traders automatically?**\n\nNo. Deterministic rules auto-approve clean low-dollar requests or flag evidence for Risk Lead sign-off so false denials never hurt your reputation.\n\n**Can it audit both MT5 and TradeLocker accounts together?**\n\nYes. Normalized deal tables compare timing and IP hashes across platforms simultaneously.\n\n**Are trader records sent to public AI models?**\n\nNo. All trade math runs deterministically in SQL inside your VPC with zero third-party model training."
+      }
+    ],
+    "related": [
+      {
+        "label": "Futures Prop Firms: Rithmic & Tradovate Risk Automation",
+        "slug": "futures-prop-firms-risk-automation"
+      },
+      {
+        "label": "Payout & Risk Audit Teams: Copy-Trade Pre-Screening",
+        "slug": "payout-risk-audit-teams-automation"
+      },
+      {
+        "label": "MT4 & MT5 Infrastructure: Private Manager API Sync",
+        "slug": "mt4-mt5-infrastructure-bridge"
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "slug": "/integrations/futures-prop-firms-risk-automation",
+    "title": "Futures Prop Firms: Automated Risk & Reset Ops",
+    "description": "Futures prop firms automate trailing drawdown monitoring, consistency rule checks, blown account reset recovery, and 24/7 Discord support.",
+    "key": "futures-prop-firms-risk-automation",
+    "industry": "Futures Prop Firms",
+    "h1": "Automated trailing drawdown checks and reset flows for futures prop firms",
+    "tools": "Rithmic; Tradovate, Postgres, Discord, Stripe",
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "body": "Futures prop desks eliminate payout bottlenecks by automating 40% consistency math, intraday trailing threshold audits, and blown-account reset billing directly from live order feeds. Deterministic checks verify every trading day prior to settlement without spreadsheets."
+      },
+      {
+        "heading": "The industry-specific problem",
+        "body": "Traders frequently misunderstand intraday unrealized trailing drawdowns versus end-of-day caps, flooding Discord with disputes every volatile New York session open."
+      },
+      {
+        "heading": "Step-by-step workflow",
+        "body": "1. Ingest tick and execution logs from Rithmic, Tradovate, or ProjectX into a local timeseries store.\n2. Compute single-day profit share percentages against total payout balance for consistency rules.\n3. Route breached accounts to an automated reset offer sequence via email and WhatsApp.\n4. Resolve live Discord rule questions using account-specific margin and contract limit context.\n5. Hold flagged funded withdrawals for Risk Lead review with attached chart timestamps."
+      },
+      {
+        "heading": "Visual workflow",
+        "body": "```text\nFutures execution stream -> Trailing DD & consistency worker\n  breach -> Reset recovery offer via Stripe checkout\n  payout request -> Consistency verified -> Risk Lead queue\n```"
+      },
+      {
+        "heading": "Specific configuration example",
+        "body": "```json\n{\n  \"account_id\": \"FUT-50K-1192\",\n  \"best_day_profit_pct\": 31.4,\n  \"consistency_cap_pct\": 40.0,\n  \"intraday_dd_breached\": false,\n  \"eligible_for_payout\": true\n}\n```"
+      },
+      {
+        "heading": "Outcome to measure",
+        "body": "Monitor Discord ticket deflection rate during market open, percentage of payouts pre-verified accurately, and reset revenue conversion within 2 hours of breach."
+      },
+      {
+        "heading": "Compared with manual work or other tools",
+        "body": "Manual Excel consistency checks delay settlements by days. Automated workers produce verifiable math in milliseconds."
+      },
+      {
+        "heading": "Work with Imperio Automation",
+        "body": "Share your futures feed provider and evaluation rules with Imperio to scope an automated risk and reset pipeline."
+      },
+      {
+        "heading": "Frequently asked questions",
+        "body": "**How does it handle trailing drawdown vs end-of-day accounts?**\n\nEach product SKU maps to its own rule profile so unrealized ticks are checked strictly when required.\n\n**Does reset outreach respect trader preferences?**\n\nYes. Suppression rules honor opt-outs and cooldown intervals between offers.\n\n**Can Risk Leads override edge-case fills?**\n\nYes. Every flagged calculation supports manual override with audit logging."
+      }
+    ],
+    "related": [
+      {
+        "label": "CFD Prop Firms: Automated Payout Audits & Support",
+        "slug": "cfd-prop-firms-payout-audit"
+      },
+      {
+        "label": "Checkout Recovery Ops: Abandoned Cart & Reset Flows",
+        "slug": "checkout-recovery-ops-abandoned-challenges"
+      },
+      {
+        "label": "24/7 Discord Support Desks: Volatility Triage",
+        "slug": "discord-support-desks-nfp-cpi"
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "slug": "/integrations/instant-funding-desks-drawdown-gates",
+    "title": "Instant Funding Desks: Real-Time Risk & Payout Gates",
+    "description": "Instant funding prop firms run real-time exposure monitoring, lot-size consistency enforcement, and pre-payout hedging scans across all funded logins.",
+    "key": "instant-funding-desks-drawdown-gates",
+    "industry": "Instant Funding Desks",
+    "h1": "Real-time drawdown and multi-account hedging gates for instant funding desks",
+    "tools": "MT5; TradeLocker, Redis, Postgres, Slack",
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "body": "Instant funding desks face immediate day-one capital risk because traders skip two-step evaluations. Real-time server watchers flag cross-account opposite-direction hedging, martingale lot jumps, and IP overlaps before initial payouts ever settle."
+      },
+      {
+        "heading": "The industry-specific problem",
+        "body": "Coordinated syndicates open opposite gold or NASDAQ positions across multiple instant-funded accounts to pass payout milestones risk-free, draining firm liquidity within days."
+      },
+      {
+        "heading": "Step-by-step workflow",
+        "body": "1. Subscribe to live open-order events across MT5 and TradeLocker.\n2. Correlate opposing symbols opened within sub-second windows across shared IPs or payment methods.\n3. Enforce max floating loss percentages in Redis before liquidity exposure compounds.\n4. Alert risk managers with paired account graphs ready for immediate review.\n5. Gate first-payout requests through Sumsub identity checks and device fingerprint matching."
+      },
+      {
+        "heading": "Visual workflow",
+        "body": "```text\nLive order event -> Cross-account hedge scanner -> Risk score\n  correlated opposite fills -> Risk Lead freeze alert\n  clean execution -> Normal settlement queue\n```"
+      },
+      {
+        "heading": "Specific configuration example",
+        "body": "```json\n{\n  \"symbol\": \"XAUUSD\",\n  \"opposing_account_match\": \"TL-40291\",\n  \"entry_delta_ms\": 190,\n  \"shared_asn_count\": 2,\n  \"action\": \"FLAG_HEDGING_CLUSTER\"\n}\n```"
+      },
+      {
+        "heading": "Outcome to measure",
+        "body": "Track prevented hedge-ring payouts, average lot-abuse detection speed, and clean funded-trader settlement velocity."
+      },
+      {
+        "heading": "Compared with manual work or other tools",
+        "body": "Waiting until payout day to check hedging lets syndicates scale across dozens of accounts. Live correlation stops abuse on trade one."
+      },
+      {
+        "heading": "Work with Imperio Automation",
+        "body": "Send Imperio your instant-funding SKUs and risk thresholds for a custom cross-account protection architecture."
+      },
+      {
+        "heading": "Frequently asked questions",
+        "body": "**Can the detector handle legitimate manual scalpers?**\n\nYes. Correlation requires multiple independent signals such as IP, device, funding card, and millisecond opposite entry.\n\n**Does it run without slowing order execution?**\n\nYes. Monitoring taps asynchronous read feeds so trade execution latency is unaffected.\n\n**Where does trade telemetry live?**\n\nEverything stays inside your own database and private cloud network."
+      }
+    ],
+    "related": [
+      {
+        "label": "TradeLocker Platforms: Real-Time Risk Sync",
+        "slug": "tradelocker-platforms-risk-sync"
+      },
+      {
+        "label": "Payout & Risk Audit Teams: Copy-Trade Pre-Screening",
+        "slug": "payout-risk-audit-teams-automation"
+      },
+      {
+        "label": "CFD Prop Firms: Automated Payout Audits & Support",
+        "slug": "cfd-prop-firms-payout-audit"
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "slug": "/integrations/crypto-prop-firms-funding-ops",
+    "title": "Crypto Prop Firms: On-Chain Settlement & Risk Ops",
+    "description": "Crypto prop firms automate perp API risk checks, USDT/USDC payout wallet screening, weekend volatility Discord support, and wash-trade detection.",
+    "key": "crypto-prop-firms-funding-ops",
+    "industry": "Crypto Prop Firms",
+    "h1": "Automated perp risk checks and stablecoin settlement ops for crypto prop firms",
+    "tools": "Crypto Perp APIs; Fireblocks, Sumsub, Discord, Postgres",
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "body": "Crypto prop firms run 24/7 without weekend market closes, requiring continuous risk monitoring and stablecoin payout screening. Private automation handles funding-rate spikes, wallet sanctions checks, and Discord trader tickets around the clock."
+      },
+      {
+        "heading": "The industry-specific problem",
+        "body": "Weekend liquidation cascades overload small support teams in Discord while manual USDT payout checks create bottlenecks and wallet-address copy mistakes."
+      },
+      {
+        "heading": "Step-by-step workflow",
+        "body": "1. Poll simulated or live perp engine margins, leverage caps, and orderbook fill depth every second.\n2. Resolve 24/7 Discord questions around weekend margin rules, pair whitelists, and PnL splits.\n3. Screen requested USDC/USDT destination wallets against KYT/sanctions rules and prior payout hashes.\n4. Queue verified settlements for multi-sig approval without manual address re-typing.\n5. Trigger reset offers automatically after Sunday liquidation events."
+      },
+      {
+        "heading": "Visual workflow",
+        "body": "```text\nCrypto prop payout -> Wallet KYT & PnL check -> Multi-sig settlement queue\nWeekend Discord spike -> Rulebook agent -> Instant cited answer\n```"
+      },
+      {
+        "heading": "Specific configuration example",
+        "body": "```json\n{\n  \"trader_id\": \"CRP-7710\",\n  \"chain\": \"Arbitrum\",\n  \"asset\": \"USDC\",\n  \"kyt_risk_score\": 2,\n  \"settlement_gate\": \"READY_FOR_MULTISIG\"\n}\n```"
+      },
+      {
+        "heading": "Outcome to measure",
+        "body": "Measure 24/7 weekend ticket resolution speed, stablecoin payout preparation time, and zero wrong-network transfers."
+      },
+      {
+        "heading": "Compared with manual work or other tools",
+        "body": "Human shift coverage across 24/7 crypto markets is costly. Automated rule engines keep support and compliance live every hour."
+      },
+      {
+        "heading": "Work with Imperio Automation",
+        "body": "Tell Imperio about your crypto matching engine and custody provider to receive a private automation scope."
+      },
+      {
+        "heading": "Frequently asked questions",
+        "body": "**Does it move treasury funds automatically?**\n\nNo. It validates eligibility and prepares verified signing payloads for your finance lead multi-sig.\n\n**Can it monitor illiquid altcoin manipulation?**\n\nYes. Rules check order size relative to simulated top-of-book liquidity.\n\n**Does it work on weekends and holidays?**\n\nYes. Monitoring and Discord triage operate continuously 365 days a year."
+      }
+    ],
+    "related": [
+      {
+        "label": "Stablecoin Infrastructure: Treasury & Payout Screening",
+        "slug": "stablecoin-infrastructure-settlement"
+      },
+      {
+        "label": "Crypto Perpetual Exchanges: 24/7 Support & Triage",
+        "slug": "crypto-perpetual-exchanges-support-triage"
+      },
+      {
+        "label": "KYC & Compliance Platforms: Automated Case Triage",
+        "slug": "kyc-compliance-platforms-sumsub"
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "slug": "/integrations/multi-asset-prop-brands-sync",
+    "title": "Multi-Asset Prop Brands: Unified Ledger & Support",
+    "description": "Multi-asset prop firms unify MT5, cTrader, and TradeLocker telemetry into one internal ledger for consistent payout audits and omnichannel support.",
+    "key": "multi-asset-prop-brands-sync",
+    "industry": "Multi-Asset Prop Brands",
+    "h1": "Unified ledger and omnichannel support across multi-platform prop firms",
+    "tools": "MT5; cTrader, TradeLocker, Intercom, Postgres",
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "body": "Multi-asset prop brands normalize deal formats across MT5, cTrader, and TradeLocker into one schema so support agents and risk teams share a single source of truth without platform-specific scripts."
+      },
+      {
+        "heading": "The industry-specific problem",
+        "body": "When traders jump between cTrader, MT5, and TradeLocker accounts under one login, siloed tools miss cross-platform copy trading and force support reps to search three admin panels per ticket."
+      },
+      {
+        "heading": "Step-by-step workflow",
+        "body": "1. Stream trade executions from all active bridge adapters into one canonical Postgres ledger.\n2. Normalize ticket, position, swap, and commission fields across every asset class.\n3. Feed unified account state directly into Intercom and Discord support agents.\n4. Run firm-wide copy-trade and IP scans across platforms before approving any payout.\n5. Update executive retention and payout liability dashboards automatically."
+      },
+      {
+        "heading": "Visual workflow",
+        "body": "```text\nMT5 + cTrader + TradeLocker -> Canonical Ledger (Postgres)\n  -> Unified Support Context (Discord/Intercom)\n  -> Cross-Platform Payout Pre-Audit\n```"
+      },
+      {
+        "heading": "Specific configuration example",
+        "body": "```json\n{\n  \"canonical_user_id\": \"USR-9012\",\n  \"platforms_scanned\": [\"mt5\", \"ctrader\", \"tradelocker\"],\n  \"cross_platform_hedge\": false,\n  \"unified_drawdown_ok\": true\n}\n```"
+      },
+      {
+        "heading": "Outcome to measure",
+        "body": "Measure single-touch resolution rate across platforms and hidden cross-platform hedging clusters identified."
+      },
+      {
+        "heading": "Compared with manual work or other tools",
+        "body": "Separate dashboards create blind spots attackers exploit. One unified ledger closes cross-platform loopholes cleanly."
+      },
+      {
+        "heading": "Work with Imperio Automation",
+        "body": "Send Imperio your active trading platforms to map a single unified telemetry and support layer."
+      },
+      {
+        "heading": "Frequently asked questions",
+        "body": "**Do we have to replace our existing prop dashboard?**\n\nNo. Our sync layer runs beside your existing dashboard and exposes clean endpoints.\n\n**Can it spot copy trading between MT5 and TradeLocker?**\n\nYes. Normalized UTC timestamps and instrument mapping catch cross-platform timing overlaps.\n\n**How fast can new platforms be added?**\n\nNew adapters plug into the canonical schema without rewriting support or risk workflows."
+      }
+    ],
+    "related": [
+      {
+        "label": "Custom Prop Dashboards: Isolated VPC Agents",
+        "slug": "custom-prop-dashboards-vpc-agents"
+      },
+      {
+        "label": "cTrader Desks: Webhook & Audit Orchestration",
+        "slug": "ctrader-desks-webhook-orchestration"
+      },
+      {
+        "label": "TradeLocker Platforms: Real-Time Risk Sync",
+        "slug": "tradelocker-platforms-risk-sync"
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "slug": "/integrations/retail-fx-brokerages-onboarding-kyc",
+    "title": "Retail FX Brokerages: Onboarding & CRM Sync",
+    "description": "Retail FX brokerages automate trader onboarding, Sumsub KYC retry routing, MT4/MT5 account provisioning, and IB rebate attribution with full audit logs.",
+    "key": "retail-fx-brokerages-onboarding-kyc",
+    "industry": "Retail FX Brokerages",
+    "h1": "Automated KYC retry routing and MT4/MT5 onboarding for retail FX brokerages",
+    "tools": "MT4; MT5, Sumsub, HubSpot, Intercom",
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "body": "Retail FX brokerages lift funded first-time deposits by routing soft Sumsub rejections into guided document-retry flows, syncing MT4/MT5 live logins to HubSpot, and triaging leverage or deposit tickets inside your private compliance boundary."
+      },
+      {
+        "heading": "The industry-specific problem",
+        "body": "Qualified traders drop off mid-funnel when proof-of-address uploads fail silently without clear next steps, costing brokerages expensive paid acquisition spend."
+      },
+      {
+        "heading": "Step-by-step workflow",
+        "body": "1. Capture Sumsub verification status webhooks inside your private middleware.\n2. Route hard sanctions/PEP hits directly to licensed compliance officers.\n3. Trigger plain-English glare or expired-ID retry nudges via Intercom or WhatsApp for recoverable drops.\n4. Provision MT4/MT5 trading accounts immediately upon clearance and attach IB tracking codes.\n5. Sync deposit status back to CRM without storing sensitive document scans in HubSpot."
+      },
+      {
+        "heading": "Visual workflow",
+        "body": "```text\nSumsub webhook -> Triage gate\n  hard AML/PEP -> Compliance desk queue\n  blurry document -> Guided trader retry flow\n  green verified -> Auto-provision MT4/MT5 + IB tag\n```"
+      },
+      {
+        "heading": "Specific configuration example",
+        "body": "```json\n{\n  \"applicant_id\": \"SUM-38192\",\n  \"review_answer\": \"RED\",\n  \"reject_type\": \"RETRY\",\n  \"reason\": \"POA_EXPIRED\",\n  \"action\": \"SEND_GUIDED_REUPLOAD\"\n}\n```"
+      },
+      {
+        "heading": "Outcome to measure",
+        "body": "Track KYC retry completion rate, registration-to-FTD conversion lift, and compliance hours saved on routine file rejections."
+      },
+      {
+        "heading": "Compared with manual work or other tools",
+        "body": "Generic email drips tell users verification failed without explaining why. Contextual triage cuts support backlog while protecting KYC privacy."
+      },
+      {
+        "heading": "Work with Imperio Automation",
+        "body": "Outline your brokerage jurisdictions and KYC provider in a brief for a compliant triage blueprint."
+      },
+      {
+        "heading": "Frequently asked questions",
+        "body": "**Are passport scans ever stored inside AI context?**\n\nNo. Only Sumsub reason codes and applicant IDs trigger recovery messages.\n\n**Can it enforce regional leverage and product restrictions?**\n\nYes. Account provisioning strictly obeys your entity and country lookup matrix.\n\n**Does it work with custom client portals?**\n\nYes. Middleware integrates with any custom portal or CRM via signed REST webhooks."
+      }
+    ],
+    "related": [
+      {
+        "label": "KYC & Compliance Platforms: Automated Case Triage",
+        "slug": "kyc-compliance-platforms-sumsub"
+      },
+      {
+        "label": "Affiliate & IB Networks: Automated Tier Routing",
+        "slug": "affiliate-ib-networks-tier-routing"
+      },
+      {
+        "label": "MT4 & MT5 Infrastructure: Private Manager API Sync",
+        "slug": "mt4-mt5-infrastructure-bridge"
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "slug": "/integrations/crypto-perpetual-exchanges-support-triage",
+    "title": "Crypto Perpetual Exchanges: 24/7 Support & Triage",
+    "description": "Crypto perpetual exchanges automate funding-rate explanations, liquidation audit replies, API key troubleshooting, and high-volatility ticket triage.",
+    "key": "crypto-perpetual-exchanges-support-triage",
+    "industry": "Crypto Perpetual Exchanges",
+    "h1": "High-volatility ticket triage and API troubleshooting for crypto perpetual exchanges",
+    "tools": "Exchange REST/WS; Intercom, Discord, Postgres, Slack",
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "body": "Crypto perpetual exchanges keep VIP and retail traders calm during sharp BTC or altcoin liquidations by attaching verified mark-price, funding-rate, and order-fill receipts to instant support replies inside Intercom and Discord."
+      },
+      {
+        "heading": "The industry-specific problem",
+        "body": "A 10% flash wick triggers thousands of simultaneous tickets demanding why an isolated-margin position liquidated or why a limit TP failed to fill, stalling support queues for VIP market makers."
+      },
+      {
+        "heading": "Step-by-step workflow",
+        "body": "1. Authenticate the trader via signed session token in Discord or Intercom.\n2. Query exchange liquidation snapshots, mark vs index price history, and API error codes.\n3. Deliver an exact timestamped explanation citing maintenance margin formulas.\n4. Escalate genuine matching-engine anomalies or VIP maker tickets straight to on-call engineers.\n5. Tag systemic API outages to prevent duplicate ticket flooding."
+      },
+      {
+        "heading": "Visual workflow",
+        "body": "```text\nVolatility ticket spike -> Session verify -> Mark/Fill receipt lookup\n  routine math inquiry -> Instant verified explanation\n  fill anomaly / VIP -> Priority Slack engineering escalation\n```"
+      },
+      {
+        "heading": "Specific configuration example",
+        "body": "```json\n{\n  \"order_id\": \"PERP-99402\",\n  \"trigger_mark_price\": 91420.5,\n  \"liquidation_price\": 91435.0,\n  \"funding_deducted_usd\": 14.8,\n  \"resolution\": \"VERIFIED_MARK_TRIGGER\"\n}\n```"
+      },
+      {
+        "heading": "Outcome to measure",
+        "body": "Measure volatility-spike median first response time, VIP engineer escalation accuracy, and ticket deflection rate."
+      },
+      {
+        "heading": "Compared with manual work or other tools",
+        "body": "Standard chatbots cannot verify live order IDs or mark-price ticks, leaving traders frustrated. Exchange-aware agents provide exact factual receipts."
+      },
+      {
+        "heading": "Work with Imperio Automation",
+        "body": "Submit your exchange API capabilities to scope a fast-response trader triage layer."
+      },
+      {
+        "heading": "Frequently asked questions",
+        "body": "**Can it issue fee rebates or rollbacks automatically?**\n\nNo. Financial adjustments always require explicit human operations approval.\n\n**Does it help API traders debug 429 or signature errors?**\n\nYes. It parses sandboxed error logs and cites exact timestamp or nonce fixes.\n\n**Are VIP accounts prioritized automatically?**\n\nYes. Tier volume metadata routes VIP desks straight to senior account managers."
+      }
+    ],
+    "related": [
+      {
+        "label": "Crypto Prop Firms: On-Chain Settlement & Risk Ops",
+        "slug": "crypto-prop-firms-funding-ops"
+      },
+      {
+        "label": "24/7 Discord Support Desks: Volatility Triage",
+        "slug": "discord-support-desks-nfp-cpi"
+      },
+      {
+        "label": "Stablecoin Infrastructure: Treasury & Payout Screening",
+        "slug": "stablecoin-infrastructure-settlement"
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "slug": "/integrations/prime-of-prime-desks-liquidity-alerts",
+    "title": "Prime of Prime Desks: Liquidity & LP Alert Ops",
+    "description": "Prime of Prime liquidity desks automate FIX bridge drop alerts, margin-call partner notices, toxic-flow cluster reports, and institutional client onboarding.",
+    "key": "prime-of-prime-desks-liquidity-alerts",
+    "industry": "Prime of Prime Desks",
+    "h1": "Automated LP exposure alerts and partner triage for Prime of Prime desks",
+    "tools": "FIX Engines; OneZero, PrimeXM, Postgres, Slack",
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "body": "Prime of Prime desks monitor cross-LP margin utilization, FIX session drops, and toxic latency-arbitrage signatures automatically inside private VPC infrastructure, notifying institutional partners before margin threshold breaches occur."
+      },
+      {
+        "heading": "The industry-specific problem",
+        "body": "Managing exposure across ten broker clients and five upstream liquidity providers leaves ops teams chasing stale CSV reconciliations instead of catching toxic flow spikes early."
+      },
+      {
+        "heading": "Step-by-step workflow",
+        "body": "1. Poll OneZero or PrimeXM telemetry every 500ms for LP margin ratios and reject spikes.\n2. Score client sub-accounts for news latency-arbitrage or toxicity patterns.\n3. Dispatch structured threshold warnings to institutional Slack/Telegram partner channels.\n4. Reconcile daily swap and commission statements automatically across LP drop copies.\n5. Store immutable audit trails for institutional compliance reviews."
+      },
+      {
+        "heading": "Visual workflow",
+        "body": "```text\nFIX / Bridge telemetry -> LP Margin & Toxicity Monitor\n  margin > 80% -> Partner treasury alert\n  toxic cluster -> Dealing desk Slack escalation\n```"
+      },
+      {
+        "heading": "Specific configuration example",
+        "body": "```json\n{\n  \"lp_venue\": \"LP_PRIME_A\",\n  \"margin_utilization_pct\": 82.4,\n  \"reject_rate_1m_pct\": 3.1,\n  \"partner_alert_sent\": true\n}\n```"
+      },
+      {
+        "heading": "Outcome to measure",
+        "body": "Track partner margin-warning lead time, daily LP reconciliation speed, and toxic-flow detection accuracy."
+      },
+      {
+        "heading": "Compared with manual work or other tools",
+        "body": "Manual bridge checks miss brief news arbitrage bursts. Automated drop-copy watchers surface exact timestamps immediately."
+      },
+      {
+        "heading": "Work with Imperio Automation",
+        "body": "Share your bridge vendor and LP reporting setup to get a private monitoring plan."
+      },
+      {
+        "heading": "Frequently asked questions",
+        "body": "**Does Imperio ever touch FIX execution routing directly?**\n\nNo. Monitoring uses passive drop-copy feeds so quote and execution latency stays untouched.\n\n**Can it format alerts for institutional Slack Connect or Telegram?**\n\nYes. Partner notifications route cleanly through whitelisted signed channels.\n\n**Are proprietary flow statistics exposed externally?**\n\nNever. Everything executes strictly inside your dedicated VPC."
+      }
+    ],
+    "related": [
+      {
+        "label": "Multi-Asset Brokerages: Cross-Stack CRM Sync",
+        "slug": "multi-asset-brokerages-crm-sync"
+      },
+      {
+        "label": "MT4 & MT5 Infrastructure: Private Manager API Sync",
+        "slug": "mt4-mt5-infrastructure-bridge"
+      },
+      {
+        "label": "Payout & Risk Audit Teams: Copy-Trade Pre-Screening",
+        "slug": "payout-risk-audit-teams-automation"
+      }
+    ]
+  },
+  {
+    "number": 9,
+    "slug": "/integrations/multi-asset-brokerages-crm-sync",
+    "title": "Multi-Asset Brokerages: Cross-Stack CRM Sync",
+    "description": "Multi-asset brokerages sync equities, FX, and crypto trading events into CRM retention workflows, VIP desk alerts, and automated compliance reporting.",
+    "key": "multi-asset-brokerages-crm-sync",
+    "industry": "Multi-Asset Brokerages",
+    "h1": "Unified trading telemetry and retention CRM sync for multi-asset brokerages",
+    "tools": "MT5; cTrader, HubSpot, Intercom, Postgres",
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "body": "Multi-asset brokerages synchronize account equity, margin-call alerts, and dormant-client signals across equities, FX, and crypto desks into one private CRM layer, empowering account managers with accurate live portfolios."
+      },
+      {
+        "heading": "The industry-specific problem",
+        "body": "Retention reps call traders using outdated spreadsheets without realizing a VIP client just suffered a margin call or cleared a six-figure wire deposit."
+      },
+      {
+        "heading": "Step-by-step workflow",
+        "body": "1. Aggregate balance, margin, and symbol exposure events across trading servers.\n2. Update HubSpot lifecycle stages and VIP desk priority scores in real time.\n3. Suppress promotional sequences automatically for accounts in active drawdown or compliance review.\n4. Alert account directors immediately when high-value deposits or large equity swings occur.\n5. Keep raw trading logs isolated inside your regional database."
+      },
+      {
+        "heading": "Visual workflow",
+        "body": "```text\nMulti-asset trading servers -> Event aggregator -> Policy & compliance filter\n  VIP deposit / swing -> Account director alert\n  active dispute / block -> Suppress marketing CRM drips\n```"
+      },
+      {
+        "heading": "Specific configuration example",
+        "body": "```json\n{\n  \"client_id\": \"BRK-5581\",\n  \"vip_tier\": \"PLATINUM\",\n  \"recent_wire_usd\": 50000,\n  \"crm_suppression_active\": false\n}\n```"
+      },
+      {
+        "heading": "Outcome to measure",
+        "body": "Measure retention outreach timing accuracy, suppression compliance during complaints, and CRM data freshness."
+      },
+      {
+        "heading": "Compared with manual work or other tools",
+        "body": "Nightly CSV imports leave reps blind all trading day. Event-driven sync eliminates blind spots while keeping compliance intact."
+      },
+      {
+        "heading": "Work with Imperio Automation",
+        "body": "Submit your CRM and trading server mix to build a clean cross-desk telemetry pipeline."
+      },
+      {
+        "heading": "Frequently asked questions",
+        "body": "**Can we exclude certain jurisdictions from automated CRM outreach?**\n\nYes. Jurisdiction tags apply hard opt-out gates before any message leaves.\n\n**Does CRM sync expose sensitive trade-by-trade PII?**\n\nNo. Only aggregated lifecycle metrics and risk flags sync to CRM objects.\n\n**Can it handle multiple broker entities cleanly?**\n\nYes. Entity isolation ensures licenses and client records never commingle."
+      }
+    ],
+    "related": [
+      {
+        "label": "Retail FX Brokerages: Onboarding & CRM Sync",
+        "slug": "retail-fx-brokerages-onboarding-kyc"
+      },
+      {
+        "label": "Multi-Asset Prop Brands: Unified Ledger & Support",
+        "slug": "multi-asset-prop-brands-sync"
+      },
+      {
+        "label": "Affiliate & IB Networks: Automated Tier Routing",
+        "slug": "affiliate-ib-networks-tier-routing"
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "slug": "/integrations/high-risk-payment-gateways-recovery",
+    "title": "High-Risk Payment Gateways: Decline Recovery Ops",
+    "description": "High-risk prop and brokerage payment stacks automate 3DS decline retries, PSP failover routing, chargeback evidence packs, and crypto fallback checkouts.",
+    "key": "high-risk-payment-gateways-recovery",
+    "industry": "High-Risk Payment Gateways",
+    "h1": "Smart decline recovery and chargeback defense for high-risk trading payment gateways",
+    "tools": "Stripe; PSP Webhooks, Crypto Onramps, Intercom, Postgres",
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "body": "Prop firms and brokerages rescue failed challenge and deposit checkouts automatically by distinguishing issuer hard blocks from soft 3DS drops, offering instant secondary PSP or USDC checkout links while assembling signed trade-activity evidence packs to crush friendly fraud chargebacks."
+      },
+      {
+        "heading": "The industry-specific problem",
+        "body": "High-risk merchant codes trigger frequent issuing bank declines on legitimate trader cards, while abusive traders file chargebacks after blowing funded evaluations."
+      },
+      {
+        "heading": "Step-by-step workflow",
+        "body": "1. Capture gateway decline codes across primary and backup payment processors.\n2. Send instant contextual recovery links (alternative PSP or stablecoin rail) for card-network soft blocks.\n3. Match every completed purchase cleanly against MT5 or TradeLocker login creation.\n4. Auto-compile signed IP logs, KYC timestamps, and first-trade execution logs whenever a dispute webhook lands.\n5. Export dispute packets straight to finance ops under strict processor deadlines."
+      },
+      {
+        "heading": "Visual workflow",
+        "body": "```text\nCheckout / Dispute webhook -> Code classifier\n  soft 3DS / bank decline -> Instant crypto/backup checkout link\n  chargeback notice -> Auto-bundle IP + KYC + trade execution PDF\n```"
+      },
+      {
+        "heading": "Specific configuration example",
+        "body": "```json\n{\n  \"payment_intent\": \"pi_prop_9921\",\n  \"decline_reason\": \"do_not_honor\",\n  \"fallback_route\": \"usdc_instant_link\",\n  \"dispute_evidence_ready\": true\n}\n```"
+      },
+      {
+        "heading": "Outcome to measure",
+        "body": "Track recovered failed-deposit percentage, chargeback representment win rate, and hours saved compiling dispute PDFs."
+      },
+      {
+        "heading": "Compared with manual work or other tools",
+        "body": "Manual representment misses tight bank deadlines and loses winnable cases. Automated evidence builders compile complete proof in seconds."
+      },
+      {
+        "heading": "Work with Imperio Automation",
+        "body": "Share your PSP mix and dispute workflow to recover lost checkout revenue fast."
+      },
+      {
+        "heading": "Frequently asked questions",
+        "body": "**Does this store raw credit card numbers?**\n\nNever. All workflows run strictly on gateway tokens and intent IDs outside PCI scope.\n\n**Can it switch users automatically to crypto checkout after card declines?**\n\nYes. Soft decline recovery links pre-fill exact SKU pricing on your approved on-chain or APM checkout.\n\n**What goes into a chargeback packet?**\n\nTimestamped IP sessions, signed terms acceptance, Sumsub clearance, and platform trade logs."
+      }
+    ],
+    "related": [
+      {
+        "label": "Checkout Recovery Ops: Abandoned Cart & Reset Flows",
+        "slug": "checkout-recovery-ops-abandoned-challenges"
+      },
+      {
+        "label": "Stablecoin Infrastructure: Treasury & Payout Screening",
+        "slug": "stablecoin-infrastructure-settlement"
+      },
+      {
+        "label": "KYC & Compliance Platforms: Automated Case Triage",
+        "slug": "kyc-compliance-platforms-sumsub"
+      }
+    ]
+  },
+  {
+    "number": 11,
+    "slug": "/integrations/stablecoin-infrastructure-settlement",
+    "title": "Stablecoin Infrastructure: Treasury & Payout Screening",
+    "description": "Stablecoin payment desks automate USDC/USDT payout batching, wrong-chain error prevention, KYT wallet screening, and gas-fee reconciliation.",
+    "key": "stablecoin-infrastructure-settlement",
+    "industry": "Stablecoin Infrastructure",
+    "h1": "Automated KYT wallet screening and payout batching for stablecoin settlement",
+    "tools": "Fireblocks; Circle, Chainalysis/TRM, Postgres, Slack",
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "body": "Stablecoin treasury teams eliminate costly wrong-network payout errors and speed batch settlements by automating address checksum validation, KYT sanctions screening, and finance multi-sig preparation inside an isolated server layer."
+      },
+      {
+        "heading": "The industry-specific problem",
+        "body": "Finance teams manually copy-pasting hundreds of TRC20, Arbitrum, and Solana payout addresses risk irreversible fund loss and slow down trader payout approvals."
+      },
+      {
+        "heading": "Step-by-step workflow",
+        "body": "1. Validate trader destination address format strictly against requested blockchain network.\n2. Run automated KYT screening and internal shared-wallet collision detection across all users.\n3. Check whether the payout wallet has previously settled payouts for unrelated trader accounts.\n4. Assemble clean batch payloads for custody multi-sig approval.\n5. Reconcile confirmed tx hashes directly back to user payout receipts and Discord notifications."
+      },
+      {
+        "heading": "Visual workflow",
+        "body": "```text\nApproved payout -> Chain checksum + Shared-wallet check + KYT screen\n  shared wallet hit -> Compliance freeze\n  clean -> Multi-sig batch payload -> Confirmed TX hash receipt\n```"
+      },
+      {
+        "heading": "Specific configuration example",
+        "body": "```json\n{\n  \"payout_batch_id\": \"STBL-2026-44\",\n  \"network\": \"TRC20\",\n  \"shared_wallet_accounts\": 1,\n  \"kyt_alert\": false,\n  \"status\": \"AWAITING_FINANCE_SIGN\"\n}\n```"
+      },
+      {
+        "heading": "Outcome to measure",
+        "body": "Measure batch preparation time per 100 payouts, shared payout-wallet fraud rings caught, and zero wrong-network losses."
+      },
+      {
+        "heading": "Compared with manual work or other tools",
+        "body": "Spreadsheets cannot detect two unrelated prop accounts paying out to the exact same USDT wallet. Database hashing stops it immediately."
+      },
+      {
+        "heading": "Work with Imperio Automation",
+        "body": "Send Imperio your custody provider and payout volume to design a zero-error settlement pipeline."
+      },
+      {
+        "heading": "Frequently asked questions",
+        "body": "**Can shared payout wallets signal account buying or copy-trading?**\n\nYes. Catching two traders withdrawing to one destination address is one of the highest-signal fraud checks.\n\n**Does Imperio ever hold private keys?**\n\nNever. Finance leads keep 100% signing authority on custody hardware.\n\n**Can traders check live TX status in Discord or live chat?**\n\nYes. Support agents read confirmed explorer status without pinging finance."
+      }
+    ],
+    "related": [
+      {
+        "label": "Crypto Prop Firms: On-Chain Settlement & Risk Ops",
+        "slug": "crypto-prop-firms-funding-ops"
+      },
+      {
+        "label": "High-Risk Payment Gateways: Decline Recovery Ops",
+        "slug": "high-risk-payment-gateways-recovery"
+      },
+      {
+        "label": "Payout & Risk Audit Teams: Copy-Trade Pre-Screening",
+        "slug": "payout-risk-audit-teams-automation"
+      }
+    ]
+  },
+  {
+    "number": 12,
+    "slug": "/integrations/digital-wallets-neobanks-aml-triage",
+    "title": "Digital Wallets & Neobanks: AML & Support Automation",
+    "description": "Digital wallets and fintech neobanks automate transaction alert enrichment, SEPA/ACH trace tickets, KYC step-up flows, and fraud analyst handoffs.",
+    "key": "digital-wallets-neobanks-aml-triage",
+    "industry": "Digital Wallets & Neobanks",
+    "h1": "Transaction triage and AML alert enrichment for digital wallets and neobanks",
+    "tools": "Banking Core APIs; Sumsub, Intercom, Postgres, Slack",
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "body": "Digital wallets and trading neobanks compress manual compliance queue times by pre-enriching transaction alerts with velocity checks, counterpart history, and KYC metadata inside your private VPC before analyst sign-off."
+      },
+      {
+        "heading": "The industry-specific problem",
+        "body": "Compliance officers spend most of their shift clicking through five dashboards to compile basic context on flagged wires and missing ACH/SEPA deposits."
+      },
+      {
+        "heading": "Step-by-step workflow",
+        "body": "1. Ingest core ledger hold events and incoming SEPA/ACH trace tickets.\n2. Pull account tenure, prior funding sources, and IP location history inside your private server.\n3. Answer routine pending-transfer inquiries automatically using live settlement cutoff schedules.\n4. Package structured alert dossiers for BSA/AML analyst decisioning.\n5. Store immutable audit timestamps on every alert touched."
+      },
+      {
+        "heading": "Visual workflow",
+        "body": "```text\nLedger alert / Support ticket -> Context enricher (VPC)\n  wire ETA question -> Live cutoff schedule response\n  AML hold -> Enriched analyst case dossier\n```"
+      },
+      {
+        "heading": "Specific configuration example",
+        "body": "```json\n{\n  \"case_id\": \"AML-7741\",\n  \"rail\": \"SEPA_INSTANT\",\n  \"counterpart_match_count\": 1,\n  \"analyst_dossier_status\": \"READY\"\n}\n```"
+      },
+      {
+        "heading": "Outcome to measure",
+        "body": "Track analyst minutes per alert disposition, wire-status ticket deflection, and SLA adherence on flagged transfers."
+      },
+      {
+        "heading": "Compared with manual work or other tools",
+        "body": "Manual case assembly slows down genuine customer wires while burying true suspicious patterns in noise."
+      },
+      {
+        "heading": "Work with Imperio Automation",
+        "body": "Share your banking core and ticketing stack to receive a private case-enrichment architecture."
+      },
+      {
+        "heading": "Frequently asked questions",
+        "body": "**Does automation auto-close AML alerts?**\n\nNo. Only authorized compliance officers close or escalate regulated alerts.\n\n**Can it stay strictly within EU or US cloud regions?**\n\nYes. Everything deploys inside your regional private cloud with zero third-party model retention.\n\n**Does it integrate with Zendesk or Intercom?**\n\nYes. Authenticated rail status queries run securely through your support widget."
+      }
+    ],
+    "related": [
+      {
+        "label": "KYC & Compliance Platforms: Automated Case Triage",
+        "slug": "kyc-compliance-platforms-sumsub"
+      },
+      {
+        "label": "High-Risk Payment Gateways: Decline Recovery Ops",
+        "slug": "high-risk-payment-gateways-recovery"
+      },
+      {
+        "label": "Stablecoin Infrastructure: Treasury & Payout Screening",
+        "slug": "stablecoin-infrastructure-settlement"
+      }
+    ]
+  },
+  {
+    "number": 13,
+    "slug": "/integrations/kyc-compliance-platforms-sumsub",
+    "title": "KYC & Compliance Platforms: Automated Case Triage",
+    "description": "Trading and fintech compliance teams triage Sumsub KYC holds, face-match edge cases, and multi-account duplicate identities automatically before payouts.",
+    "key": "kyc-compliance-platforms-sumsub",
+    "industry": "KYC & Compliance Platforms",
+    "h1": "Automated KYC retry routing and duplicate identity screening with Sumsub",
+    "tools": "Sumsub; Postgres, Intercom, Discord, Slack",
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "body": "Fintechs and prop firms cut KYC verification drop-offs and duplicate-identity fraud by automatically sorting Sumsub webhooks into user-friendly retry instructions, multi-account biometric cross-checks, and prioritized human compliance queues."
+      },
+      {
+        "heading": "The industry-specific problem",
+        "body": "During high-volume payout days, blurry utility bills and mismatched selfie frames flood compliance teams with identical tickets, stalling valid settlements."
+      },
+      {
+        "heading": "Step-by-step workflow",
+        "body": "1. Verify Sumsub webhook HMAC signatures on arrival inside your private worker.\n2. Separate soft document quality rejections from hard watchlist or duplicate-face collisions.\n3. Deliver exact one-line retry guidance directly to the trader's email or chat widget.\n4. Link duplicate-identity signals immediately across payout queues and IB trees.\n5. Update funded-account eligibility status automatically once cleared."
+      },
+      {
+        "heading": "Visual workflow",
+        "body": "```text\nSumsub webhook -> Signature verify -> Rejection classifier\n  glare / expired ID -> Instant specific retry prompt\n  duplicate biometric -> Compliance + Risk Lead freeze\n  green -> Unlock funded contract & payout button\n```"
+      },
+      {
+        "heading": "Specific configuration example",
+        "body": "```json\n{\n  \"applicant_id\": \"SUM-88120\",\n  \"duplicate_account_hit\": true,\n  \"matched_user_ids\": [\"USR-102\", \"USR-994\"],\n  \"payout_freeze\": true\n}\n```"
+      },
+      {
+        "heading": "Outcome to measure",
+        "body": "Measure first-retry KYC pass rate, duplicate-account catches prior to payout, and manual compliance review time saved."
+      },
+      {
+        "heading": "Compared with manual work or other tools",
+        "body": "Generic verification banners confuse traders. Specific guidance plus instant duplicate cross-linking closes compliance gaps fast."
+      },
+      {
+        "heading": "Work with Imperio Automation",
+        "body": "Send Imperio your KYC provider details and onboarding bottleneck to scope automated case triage."
+      },
+      {
+        "heading": "Frequently asked questions",
+        "body": "**Are identity documents stored in our workflow database?**\n\nNo. Workflows rely exclusively on Sumsub status tokens and hashed match signals.\n\n**Does it catch one person registering under three emails?**\n\nYes. Duplicate biometric alerts tie across payout and challenge registries instantly.\n\n**Can compliance leads inspect edge cases in Slack?**\n\nYes. Clean alert summaries route straight to private compliance channels with deep-links."
+      }
+    ],
+    "related": [
+      {
+        "label": "Retail FX Brokerages: Onboarding & CRM Sync",
+        "slug": "retail-fx-brokerages-onboarding-kyc"
+      },
+      {
+        "label": "Payout & Risk Audit Teams: Copy-Trade Pre-Screening",
+        "slug": "payout-risk-audit-teams-automation"
+      },
+      {
+        "label": "Digital Wallets & Neobanks: AML & Support Automation",
+        "slug": "digital-wallets-neobanks-aml-triage"
+      }
+    ]
+  },
+  {
+    "number": 14,
+    "slug": "/integrations/discord-support-desks-nfp-cpi",
+    "title": "24/7 Discord Support Desks: Volatility Triage",
+    "description": "High-volume Discord support desks answer rulebook questions in seconds during NFP and CPI spikes with verified account state and clean staff handoffs.",
+    "key": "discord-support-desks-nfp-cpi",
+    "industry": "24/7 Discord Support Desks",
+    "h1": "24/7 rulebook-trained Discord support agents built for NFP and CPI spikes",
+    "tools": "Discord; MT5, TradeLocker, Intercom, Postgres",
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "body": "Prop firms and exchanges handle 10x NFP and CPI Discord spikes without adding night shifts by pairing rulebook-locked agents with live read-only MT5/TradeLocker status queries, escalating KYC edge cases and manual disputes with clean ticket context."
+      },
+      {
+        "heading": "The industry-specific problem",
+        "body": "Minutes after US Non-Farm Payrolls, hundreds of traders flood Discord asking why spreads widened, whether their challenge passed, or when a payout settles, burying urgent bug reports."
+      },
+      {
+        "heading": "Step-by-step workflow",
+        "body": "1. Link Discord user IDs safely to verified dashboard accounts via OAuth or one-time token.\n2. Ground every rule answer strictly against your versioned evaluation FAQ and SKU matrix.\n3. Fetch live drawdown, min-trading-day count, and payout queue position read-only.\n4. Refuse off-policy promises or rule exceptions via deterministic system guardrails.\n5. Escalate verified billing disputes or tech bugs straight into Intercom or Slack with summarized evidence."
+      },
+      {
+        "heading": "Visual workflow",
+        "body": "```text\nDiscord ticket -> Verify linked account -> Rulebook RAG + Live DD read\n  standard rule/status -> Instant cited answer (< 3s)\n  dispute / bug -> Human triage queue with account transcript\n```"
+      },
+      {
+        "heading": "Specific configuration example",
+        "body": "```json\n{\n  \"discord_user\": \"918273645\",\n  \"sku\": \"100K_2STEP\",\n  \"trading_days_completed\": 4,\n  \"min_days_required\": 5,\n  \"escalate_to_human\": false\n}\n```"
+      },
+      {
+        "heading": "Outcome to measure",
+        "body": "Track ticket deflection percentage during NFP/CPI hours, median first-response seconds, and zero hallucinated rule exceptions."
+      },
+      {
+        "heading": "Compared with manual work or other tools",
+        "body": "Unrestricted GPT bots invent nonexistent discounts or promise rule waivers. Deterministic grounding guarantees policy compliance."
+      },
+      {
+        "heading": "Work with Imperio Automation",
+        "body": "Share your Discord ticket tool and rulebook URL to get an isolated agent deployment plan."
+      },
+      {
+        "heading": "Frequently asked questions",
+        "body": "**Can the bot ever edit account equity or waive a breach?**\n\nNever. It operates strictly read-only on trading telemetry.\n\n**What if two challenge plans have different news rules?**\n\nIt binds answers strictly to the user's purchased SKU version so rules never mix.\n\n**Does it work across Discord Ticket Tool and Intercom together?**\n\nYes. Both channels pull from one unified rulebook index."
+      }
+    ],
+    "related": [
+      {
+        "label": "CFD Prop Firms: Automated Payout Audits & Support",
+        "slug": "cfd-prop-firms-payout-audit"
+      },
+      {
+        "label": "Crypto Perpetual Exchanges: 24/7 Support & Triage",
+        "slug": "crypto-perpetual-exchanges-support-triage"
+      },
+      {
+        "label": "TradeLocker Platforms: Real-Time Risk Sync",
+        "slug": "tradelocker-platforms-risk-sync"
+      }
+    ]
+  },
+  {
+    "number": 15,
+    "slug": "/integrations/payout-risk-audit-teams-automation",
+    "title": "Payout & Risk Audit Teams: Copy-Trade Pre-Screening",
+    "description": "Risk teams cut manual payout audit time by 80% with automated IP overlap scans, synced entry detection, drawdown verification, and Risk Lead sign-off.",
+    "key": "payout-risk-audit-teams-automation",
+    "industry": "Payout & Risk Audit Teams",
+    "h1": "Deterministic IP overlap and copy-trade pre-audits for trading risk teams",
+    "tools": "MT5; cTrader, TradeLocker, Postgres, Slack",
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "body": "Risk audit teams clear clean payouts in seconds and focus senior analysts exclusively on genuine threats by running deterministic SQL scans for millisecond synced trades, shared residential IPs, and martingale patterns before sign-off."
+      },
+      {
+        "heading": "The industry-specific problem",
+        "body": "Evaluating 400 weekly payout requests manually requires opening thousands of execution rows, leading to analyst fatigue and missed multi-account copy-trading rings."
+      },
+      {
+        "heading": "Step-by-step workflow",
+        "body": "1. Trigger pre-audit worker upon every withdrawal submission.\n2. Compare entry/exit timestamps within configurable millisecond tolerances across all platform users.\n3. Check session IP addresses, subnet ASNs, and device fingerprints against blacklisted or duplicate profiles.\n4. Verify exact equity and balance drawdown boundaries plus high-impact news window overlaps.\n5. Present a crisp structured risk brief in Slack or internal admin panel for one-click final approval."
+      },
+      {
+        "heading": "Visual workflow",
+        "body": "```text\nPayout Queue -> 4-Check Deterministic Engine\n  1) Drawdown & News Window  2) Sub-400ms Copy-Trade\n  3) IP / Device Cluster     4) Sumsub & Wallet Match\n-> Clean auto-pass OR Risk Lead Sign-Off Card\n```"
+      },
+      {
+        "heading": "Specific configuration example",
+        "body": "```json\n{\n  \"payout_id\": \"PAY-8492\",\n  \"amount_usd\": 14200,\n  \"copy_trade_matches\": 7,\n  \"ip_cluster_size\": 3,\n  \"verdict\": \"HOLD_RISK_LEAD\"\n}\n```"
+      },
+      {
+        "heading": "Outcome to measure",
+        "body": "Measure analyst minutes per payout batch, copy-trade fraud leakage prevented, and clean-trader settlement speed."
+      },
+      {
+        "heading": "Compared with manual work or other tools",
+        "body": "Manual CSV exports only catch obvious outliers. Automated pair-wise correlation checks catch hidden clusters every single time."
+      },
+      {
+        "heading": "Work with Imperio Automation",
+        "body": "Test our live Payout Risk Simulator or send your risk rules for a tailored audit architecture."
+      },
+      {
+        "heading": "Frequently asked questions",
+        "body": "**What if two family members legitimately trade from one home Wi-Fi?**\n\nRisk Leads see full behavioral differentiation (different symbols, timestamps, and verified IDs) before deciding.\n\n**How far back do copy-trade comparisons scan?**\n\nWorkers index rolling evaluation windows across all active challenge and funded cohorts.\n\n**Is the scoring transparent?**\n\nYes. Every flag displays exact ticket numbers and millisecond deltas rather than opaque AI guesses."
+      }
+    ],
+    "related": [
+      {
+        "label": "CFD Prop Firms: Automated Payout Audits & Support",
+        "slug": "cfd-prop-firms-payout-audit"
+      },
+      {
+        "label": "Instant Funding Desks: Real-Time Risk & Payout Gates",
+        "slug": "instant-funding-desks-drawdown-gates"
+      },
+      {
+        "label": "TradeLocker Platforms: Real-Time Risk Sync",
+        "slug": "tradelocker-platforms-risk-sync"
+      }
+    ]
+  },
+  {
+    "number": 16,
+    "slug": "/integrations/affiliate-ib-networks-tier-routing",
+    "title": "Affiliate & IB Networks: Automated Tier Routing",
+    "description": "Prop firms and brokerages automate IB/affiliate commission validation, self-referral blocking, tiered rate upgrades, and automated KYC payout releases.",
+    "key": "affiliate-ib-networks-tier-routing",
+    "industry": "Affiliate & IB Networks",
+    "h1": "Automated IB commission audits and tier upgrades for prop firms and brokerages",
+    "tools": "Custom Affiliate DB; MT4/MT5, Stripe, Sumsub, Slack",
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "body": "Prop firms and brokerages eliminate affiliate commission leakage and manual tier spreadsheets by validating net paid revenue after refunds, blocking self-referrals, and routing partner payouts strictly after Sumsub clearance."
+      },
+      {
+        "heading": "The industry-specific problem",
+        "body": "Unchecked coupon leaks and multi-account self-referrals drain affiliate budgets while top-producing IBs wait weeks for tier upgrades and manual commission reconciliations."
+      },
+      {
+        "heading": "Step-by-step workflow",
+        "body": "1. Track every referral attribution against Stripe, crypto settlement, and refund webhooks.\n2. Detect shared payment cards, matching IPs, or identical Sumsub identities between IB and referred trader.\n3. Recalculate lifetime volume automatically to unlock higher tier percentages without manual emails.\n4. Hold commissions during chargeback windows and verify partner KYC before settlement.\n5. Sync payout ledger updates directly to partner portals."
+      },
+      {
+        "heading": "Visual workflow",
+        "body": "```text\nChallenge sale / Lot closed -> Net revenue & self-referral check\n  shared IP/ID hit -> Flag partner risk audit\n  verified net sale -> Auto-update IB tier & commission ledger\n```"
+      },
+      {
+        "heading": "Specific configuration example",
+        "body": "```json\n{\n  \"ib_id\": \"IB-2044\",\n  \"net_eligible_sales_usd\": 48500,\n  \"self_referral_overlap\": false,\n  \"tier_assigned\": \"VIP_15_PCT\"\n}\n```"
+      },
+      {
+        "heading": "Outcome to measure",
+        "body": "Track blocked self-referral commissions, time to reconcile monthly IB statements, and active partner retention."
+      },
+      {
+        "heading": "Compared with manual work or other tools",
+        "body": "Basic tracking scripts pay commissions even on refunded or charged-back orders. Revenue-aware automation reconciles net settlements strictly."
+      },
+      {
+        "heading": "Work with Imperio Automation",
+        "body": "Send Imperio your IB commission rules to automate partner audits and payouts cleanly."
+      },
+      {
+        "heading": "Frequently asked questions",
+        "body": "**Does it stop IBs from earning commissions on their own evaluations?**\n\nYes. It checks overlapping IPs, payout wallets, and Sumsub identities against the partner profile.\n\n**Can it handle hybrid CPA plus lot-rebate broker structures?**\n\nYes. Deterministic formulas mix upfront CPA thresholds and MT4/MT5 lot rebates accurately.\n\n**Can partners see pending vs cleared commissions live?**\n\nYes. Clean ledger states keep partner tickets out of your inbox."
+      }
+    ],
+    "related": [
+      {
+        "label": "Retail FX Brokerages: Onboarding & CRM Sync",
+        "slug": "retail-fx-brokerages-onboarding-kyc"
+      },
+      {
+        "label": "High-Risk Payment Gateways: Decline Recovery Ops",
+        "slug": "high-risk-payment-gateways-recovery"
+      },
+      {
+        "label": "KYC & Compliance Platforms: Automated Case Triage",
+        "slug": "kyc-compliance-platforms-sumsub"
+      }
+    ]
+  },
+  {
+    "number": 17,
+    "slug": "/integrations/checkout-recovery-ops-abandoned-challenges",
+    "title": "Checkout Recovery Ops: Abandoned Cart & Reset Flows",
+    "description": "Prop trading firms recover dropped challenge checkouts and blown evaluations automatically with timed email, WhatsApp, and payment-link workflows.",
+    "key": "checkout-recovery-ops-abandoned-challenges",
+    "industry": "Checkout Recovery Ops",
+    "h1": "Automated abandoned checkout and blown-account recovery flows for prop firms",
+    "tools": "Stripe; Prop Checkout, WhatsApp, Intercom, Postgres",
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "body": "Prop firms convert abandoned $100K/$200K challenge carts and blown evaluations back into active accounts automatically by combining real-time checkout drop triggers, gateway decline detection, and personalized reset offers within strict opt-out rules."
+      },
+      {
+        "heading": "The industry-specific problem",
+        "body": "Traders constantly abandon checkouts during bank 3DS prompts or walk away silently minutes after hitting daily drawdown, leaving massive acquisition ROI on the table."
+      },
+      {
+        "heading": "Step-by-step workflow",
+        "body": "1. Listen for checkout initiation events without completed payment confirmation within 12 minutes.\n2. Cross-check whether a later retry succeeded so buyers never receive stale cart reminders.\n3. Trigger plain, high-trust recovery nudges with pre-filled backup payment methods.\n4. Detect evaluation drawdown breach webhooks and schedule compliant cooldown reset offers.\n5. Honor unsubscribe and cooldown windows strictly across every messaging rail."
+      },
+      {
+        "heading": "Visual workflow",
+        "body": "```text\nCheckout dropped / Account breached -> Deduplicate active orders & opt-outs\n  card issue -> Send backup link (WhatsApp / Email)\n  evaluation breach -> Cooldown timer -> Reset link\n```"
+      },
+      {
+        "heading": "Specific configuration example",
+        "body": "```json\n{\n  \"event\": \"checkout.abandoned\",\n  \"sku\": \"100K_2STEP\",\n  \"already_purchased\": false,\n  \"opted_out\": false,\n  \"recovery_channel\": \"whatsapp_and_email\"\n}\n```"
+      },
+      {
+        "heading": "Outcome to measure",
+        "body": "Track net challenge cart recovery percentage, reset take rate within 24 hours, and recovered monthly order volume."
+      },
+      {
+        "heading": "Compared with manual work or other tools",
+        "body": "Generic newsletter tools fire discounts to traders who already paid via crypto two minutes later. Real-time order dedup stops embarrassing double messages."
+      },
+      {
+        "heading": "Work with Imperio Automation",
+        "body": "Run our Prop Firm ROI Calculator or brief Imperio on your checkout stack to deploy clean recovery flows."
+      },
+      {
+        "heading": "Frequently asked questions",
+        "body": "**How does it prevent messaging someone who completed checkout with another card?**\n\nBefore firing, the worker queries live order records across email and user ID.\n\n**Are recovery sequences spammy?**\n\nNo. Messages are capped strictly, exclude active funded traders, and answer common payment objections.\n\n**Does this work with WooCommerce, Shopify, or custom prop checkouts?**\n\nYes. Webhook adapters integrate with any checkout backend."
+      }
+    ],
+    "related": [
+      {
+        "label": "High-Risk Payment Gateways: Decline Recovery Ops",
+        "slug": "high-risk-payment-gateways-recovery"
+      },
+      {
+        "label": "Futures Prop Firms: Rithmic & Tradovate Risk Automation",
+        "slug": "futures-prop-firms-risk-automation"
+      },
+      {
+        "label": "Custom Prop Dashboards: Isolated VPC Agents",
+        "slug": "custom-prop-dashboards-vpc-agents"
+      }
+    ]
+  },
+  {
+    "number": 18,
+    "slug": "/integrations/mt4-mt5-infrastructure-bridge",
+    "title": "MT4 & MT5 Infrastructure: Private Manager API Sync",
+    "description": "MT4 and MT5 brokerages and prop firms run isolated manager API syncs for real-time account provisioning, equity snapshots, and payout deal audits.",
+    "key": "mt4-mt5-infrastructure-bridge",
+    "industry": "MT4 & MT5 Infrastructure",
+    "h1": "Private MT4 & MT5 Manager API synchronization and risk pipelines inside your VPC",
+    "tools": "MT4; MT5 Manager API, Postgres, Redis, Slack",
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "body": "MT4 and MT5 desks isolate sensitive Manager API credentials inside dedicated private VPC services, turning raw deal ticks and equity snapshots into fast webhooks for challenge passes, drawdown alerts, and payout pre-audits."
+      },
+      {
+        "heading": "The industry-specific problem",
+        "body": "Exposing MT5 Manager ports to third-party automation SaaS creates severe security risk while polling heavy historical deal endpoints slows down admin terminals."
+      },
+      {
+        "heading": "Step-by-step workflow",
+        "body": "1. Run a hardened private C#/.NET or Node bridge inside your own whitelisted server subnet.\n2. Cache active margin, equity, and balance states locally in Redis with sub-second accuracy.\n3. Emit signed internal webhooks when Phase 1 targets or daily loss thresholds are crossed.\n4. Archive full deal execution logs to Postgres for zero-lag payout auditing.\n5. Never pass Manager credentials or raw logs outside your private cloud."
+      },
+      {
+        "heading": "Visual workflow",
+        "body": "```text\nMT4/MT5 Server <-> Private VPC Manager Bridge <-> Redis/Postgres\n  -> Instant Challenge Pass / Breach Webhooks\n  -> Zero-Lag Deal History for Payout Audits\n```"
+      },
+      {
+        "heading": "Specific configuration example",
+        "body": "```json\n{\n  \"server\": \"MT5-Live-02\",\n  \"login\": 882190,\n  \"equity\": 108240.5,\n  \"phase1_target_hit\": true,\n  \"vpc_signature_valid\": true\n}\n```"
+      },
+      {
+        "heading": "Outcome to measure",
+        "body": "Measure Phase 1 to Phase 2 transition speed, zero dropped challenge-pass webhooks, and admin server load reduction."
+      },
+      {
+        "heading": "Compared with manual work or other tools",
+        "body": "Generic SaaS connectors cannot speak native MT5 binary protocols securely. Dedicated VPC bridges give rock-solid uptime and custody."
+      },
+      {
+        "heading": "Work with Imperio Automation",
+        "body": "Share your MetaQuotes setup to deploy a high-speed, strictly isolated MT4/MT5 workflow layer."
+      },
+      {
+        "heading": "Frequently asked questions",
+        "body": "**Are MT5 Manager passwords stored in external clouds?**\n\nNever. The bridge deploys inside your own server network with IP whitelisting.\n\n**How fast are challenge-pass upgrades delivered?**\n\nTraders typically receive Phase 2 or Funded credentials within seconds of closing the qualifying trade.\n\n**Can it handle multiple MT5 clusters simultaneously?**\n\nYes. Workers partition across server clusters cleanly."
+      }
+    ],
+    "related": [
+      {
+        "label": "CFD Prop Firms: Automated Payout Audits & Support",
+        "slug": "cfd-prop-firms-payout-audit"
+      },
+      {
+        "label": "Retail FX Brokerages: Onboarding & CRM Sync",
+        "slug": "retail-fx-brokerages-onboarding-kyc"
+      },
+      {
+        "label": "Multi-Asset Prop Brands: Unified Ledger & Support",
+        "slug": "multi-asset-prop-brands-sync"
+      }
+    ]
+  },
+  {
+    "number": 19,
+    "slug": "/integrations/ctrader-desks-webhook-orchestration",
+    "title": "cTrader Desks: Webhook & Audit Orchestration",
+    "description": "cTrader brokerages and prop firms automate Spotware API event streaming, challenge progression, slippage dispute checks, and payout pre-audits.",
+    "key": "ctrader-desks-webhook-orchestration",
+    "industry": "cTrader Desks",
+    "h1": "Spotware cTrader API event streaming and automated payout verification",
+    "tools": "cTrader Open API; Manager API, Postgres, Discord, Intercom",
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "body": "cTrader desks stream Spotware execution events directly into automated progression, slippage-audit, and payout compliance pipelines, clearing valid settlements rapidly while attaching raw tick quotes to support replies."
+      },
+      {
+        "heading": "The industry-specific problem",
+        "body": "Traders frequently file Discord tickets claiming bad fills during session rollovers or news events, forcing ops staff to pull cTrader raw server logs manually."
+      },
+      {
+        "heading": "Step-by-step workflow",
+        "body": "1. Connect via private Spotware Manager/Open API inside your regional VPC.\n2. Capture closing deal execution prices alongside server bid/ask tick snapshots.\n3. Power automated account provisioning, profit-split tracking, and payout eligibility gates.\n4. Surface instant factual fill receipts inside Intercom or Discord for slippage inquiries.\n5. Route multi-account timing overlaps straight to Risk Lead sign-off."
+      },
+      {
+        "heading": "Visual workflow",
+        "body": "```text\ncTrader Server Events -> VPC Event Bus\n  -> Instant Provisioning & Rule Tracking\n  -> Factual Slippage & Audit Evidence Generator\n```"
+      },
+      {
+        "heading": "Specific configuration example",
+        "body": "```json\n{\n  \"ctrader_id\": \"CT-44109\",\n  \"symbol\": \"EURUSD\",\n  \"requested_price\": 1.08421,\n  \"fill_price\": 1.08425,\n  \"rollover_spread_verified\": true\n}\n```"
+      },
+      {
+        "heading": "Outcome to measure",
+        "body": "Track rollover dispute resolution time, cTrader onboarding latency, and automated payout audit coverage."
+      },
+      {
+        "heading": "Compared with manual work or other tools",
+        "body": "Raw admin lookups consume 15 minutes per fill ticket. Automated tick snapshots settle valid fill questions in three seconds."
+      },
+      {
+        "heading": "Work with Imperio Automation",
+        "body": "Send Imperio your cTrader server version and portal stack for a clear integration blueprint."
+      },
+      {
+        "heading": "Frequently asked questions",
+        "body": "**Does it support both cTrader White Label and Dedicated Server setups?**\n\nYes. Adapters authenticate cleanly against whichever Manager endpoints your entity exposes.\n\n**Can it audit EA/cBot automated algorithmic accounts?**\n\nYes. Order comments and high-frequency execution cadence are indexed cleanly for firm rules.\n\n**Does it slow cTrader order execution?**\n\nZero impact. All reads listen passively off asynchronous reporting streams."
+      }
+    ],
+    "related": [
+      {
+        "label": "Multi-Asset Prop Brands: Unified Ledger & Support",
+        "slug": "multi-asset-prop-brands-sync"
+      },
+      {
+        "label": "MT4 & MT5 Infrastructure: Private Manager API Sync",
+        "slug": "mt4-mt5-infrastructure-bridge"
+      },
+      {
+        "label": "24/7 Discord Support Desks: Volatility Triage",
+        "slug": "discord-support-desks-nfp-cpi"
+      }
+    ]
+  },
+  {
+    "number": 20,
+    "slug": "/integrations/tradelocker-platforms-risk-sync",
+    "title": "TradeLocker Platforms: Real-Time Risk Sync",
+    "description": "TradeLocker prop firms and brokerages automate REST/WebSocket risk checks, Discord rulebook support, IP overlap scans, and instant payout pre-audits.",
+    "key": "tradelocker-platforms-risk-sync",
+    "industry": "TradeLocker Platforms",
+    "h1": "Real-time TradeLocker risk screening and automated trader support architecture",
+    "tools": "TradeLocker API; Discord, Postgres, Sumsub, Slack",
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "body": "TradeLocker firms connect brand API streams straight to private risk and support workers, automating instant Discord challenge status lookups, cross-account IP overlap detection, and pre-payout drawdown audits with zero third-party data retention."
+      },
+      {
+        "heading": "The industry-specific problem",
+        "body": "Fast-growing TradeLocker prop brands get swamped by Discord questions over TradingView chart offsets while syndicates test cross-account copy-trading across multiple cheap challenge logins."
+      },
+      {
+        "heading": "Step-by-step workflow",
+        "body": "1. Subscribe to TradeLocker account and execution webhooks inside your isolated cloud.\n2. Map account balances, trailing stop distances, and open positions to clean internal tables.\n3. Equip Discord support bots with verified live progress metrics and SKU rulebooks.\n4. Run automated IP cluster and millisecond trade-matching scans before payout sign-off.\n5. Alert Risk Leads cleanly whenever unusual correlation crosses firm thresholds."
+      },
+      {
+        "heading": "Visual workflow",
+        "body": "```text\nTradeLocker Brand API -> Private VPC Sync Worker\n  -> Discord Live Status + Rule Guardrails\n  -> Pre-Payout IP & Copy-Trade Risk Gate\n```"
+      },
+      {
+        "heading": "Specific configuration example",
+        "body": "```json\n{\n  \"tl_account\": \"TL-90312\",\n  \"daily_dd_used_pct\": 1.9,\n  \"synced_fills_flag\": false,\n  \"ready_for_risk_signoff\": true\n}\n```"
+      },
+      {
+        "heading": "Outcome to measure",
+        "body": "Track Discord ticket deflection volume, payout pre-audit turnaround, and caught multi-account clusters."
+      },
+      {
+        "heading": "Compared with manual work or other tools",
+        "body": "Manual TradeLocker backoffice filtering slows down growth. Event-driven VPC automation keeps ops lean even at 10x scale."
+      },
+      {
+        "heading": "Work with Imperio Automation",
+        "body": "Share your TradeLocker brand API setup to deploy automated support and payout audits fast."
+      },
+      {
+        "heading": "Frequently asked questions",
+        "body": "**Can it reconcile chart candle differences between brokers cleanly?**\n\nYes. Support workflows cite exact execution timestamps and liquidity feed specs automatically.\n\n**Does it block legitimate mobile IP changes while traveling?**\n\nNo. Scoring requires corroborating signals across timing clusters or identities before holding.\n\n**How quickly can TradeLocker webhooks go live?**\n\nCore sync and pre-audit gates typically ship inside the first weekly sprint."
+      }
+    ],
+    "related": [
+      {
+        "label": "CFD Prop Firms: Automated Payout Audits & Support",
+        "slug": "cfd-prop-firms-payout-audit"
+      },
+      {
+        "label": "Instant Funding Desks: Real-Time Risk & Payout Gates",
+        "slug": "instant-funding-desks-drawdown-gates"
+      },
+      {
+        "label": "24/7 Discord Support Desks: Volatility Triage",
+        "slug": "discord-support-desks-nfp-cpi"
+      }
+    ]
+  },
+  {
+    "number": 21,
+    "slug": "/integrations/custom-prop-dashboards-vpc-agents",
+    "title": "Custom Prop Dashboards: Isolated VPC Agents",
+    "description": "Custom prop trading portals embed private VPC support widgets, automated payout audit queues, and KYC triage without rebuilding core software.",
+    "key": "custom-prop-dashboards-vpc-agents",
+    "industry": "Custom Prop Dashboards",
+    "h1": "Embedding isolated AI agents and risk queues into custom prop dashboards",
+    "tools": "Custom Prop APIs; Postgres, Intercom, Sumsub, Slack",
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "body": "Prop firms with bespoke dashboards plug Imperio's private microservice workers directly alongside existing databases, adding authenticated trader help, instant payout pre-audit scoring, and abandoned reset workflows with zero core rewrite."
+      },
+      {
+        "heading": "The industry-specific problem",
+        "body": "Internal product teams are buried maintaining core checkout and dashboard UI updates, leaving payout automation and support tooling stuck on manual queues for quarters."
+      },
+      {
+        "heading": "Step-by-step workflow",
+        "body": "1. Connect read-only Postgres replicas or internal GraphQL/REST endpoints inside your own VPC.\n2. Deploy containerized pre-audit and support triage workers behind signed JWT verification.\n3. Push Risk Lead audit summaries straight into your admin dashboard or Slack.\n4. Embed an authenticated support helper inside the trader portal backed strictly by account state.\n5. Hand over 100% documented source code and Terraform/Docker definitions."
+      },
+      {
+        "heading": "Visual workflow",
+        "body": "```text\nCustom Prop DB (Read Replica) + Internal Webhooks\n  -> Private Containerized Workers (Your VPC)\n  -> Admin Audit Queue + Authenticated Portal Widget\n```"
+      },
+      {
+        "heading": "Specific configuration example",
+        "body": "```json\n{\n  \"service\": \"imperio-vpc-worker\",\n  \"auth_mode\": \"internal_mtls_jwt\",\n  \"db_access\": \"read_replica_only\",\n  \"external_llm_retention\": false\n}\n```"
+      },
+      {
+        "heading": "Outcome to measure",
+        "body": "Measure engineering weeks saved, admin review throughput per Risk Lead, and in-portal ticket deflection."
+      },
+      {
+        "heading": "Compared with manual work or other tools",
+        "body": "Hiring three senior AI/ops engineers takes months. Dedicated weekly engineering slices ship production workers inside your codebase immediately."
+      },
+      {
+        "heading": "Work with Imperio Automation",
+        "body": "Send Imperio your custom dashboard stack and top bottleneck to get a written plan in 24 hours."
+      },
+      {
+        "heading": "Frequently asked questions",
+        "body": "**Do we own 100% of the custom microservice code?**\n\nYes. Every line, schema migration, and container configuration commits directly to your repo.\n\n**Does our internal engineering team have to pause feature work?**\n\nNo. We only need read-only replicas and webhook contracts to ship independently.\n\n**Can it run completely off public model APIs?**\n\nYes. Deterministic SQL risk checks need zero LLMs, and private self-hosted or zero-retention models handle text triage."
+      }
+    ],
+    "related": [
+      {
+        "label": "Multi-Asset Prop Brands: Unified Ledger & Support",
+        "slug": "multi-asset-prop-brands-sync"
+      },
+      {
+        "label": "Payout & Risk Audit Teams: Copy-Trade Pre-Screening",
+        "slug": "payout-risk-audit-teams-automation"
+      },
+      {
+        "label": "Checkout Recovery Ops: Abandoned Cart & Reset Flows",
+        "slug": "checkout-recovery-ops-abandoned-challenges"
+      }
+    ]
+  }
+]

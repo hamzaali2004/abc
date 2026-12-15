@@ -1,0 +1,80 @@
+.guide-page {
+  letter-spacing: 0;
+}
+.guide-page :is(h1, h2, h3) {
+  letter-spacing: 0;
+}
+.guide-copy {
+  font-size: 16px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.guide-copy p + p {
+  margin-top: 1rem;
+}
+.guide-copy :is(ul, ol) {
+  padding-left: 1.4rem;
+}
+.guide-copy ol {
+  list-style-type: decimal;
+}
+.guide-copy ul {
+  list-style-type: disc;
+}
+.guide-copy li {
+  padding-left: 0.4rem;
+  margin-block: 0.8rem;
+  color: var(--body-copy);
+}
+.guide-copy li::marker {
+  color: var(--primary);
+  font-family: var(--sw-font, "Helvetica Neue", Helvetica, Arial, sans-serif);
+}
+.guide-copy strong {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.guide-copy a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.guide-copy a:hover {
+  color: var(--primary);
+}
+.guide-copy pre {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 6px;
+  padding: 1.5rem;
+  margin-block: 1.5rem;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.guide-copy code {
+  font-family: "Geist Mono", monospace;
+  color: var(--foreground);
+}
+.guide-copy :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+.guide-copy pre code {
+  white-space: pre;
+}
+.guide-copy p:has(> strong:only-child) {
+  margin-top: 1.75rem;
+}
+.guide-copy p:first-child {
+  margin-top: 0;
+}
+@media (max-width: 767px) {
+  .guide-copy {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+  .guide-copy pre {
+    padding: 1rem;
+  }
+}

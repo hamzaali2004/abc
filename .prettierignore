@@ -1,0 +1,15 @@
+node_modules
+dist
+.output
+.vercel
+.vinxi
+.wrangler
+.lovable
+.playwright-cli
+public
+pnpm-lock.yaml
+package-lock.json
+bun.lock
+routeTree.gen.ts
+AGENTS.md
+roadmap.md

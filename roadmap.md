@@ -1,0 +1,47 @@
+- [x] Balance the hero and restore the screenshot announcement strip.
+- [x] Remove visible em dashes, apply global paragraph typography, and verify phone hero artwork.
+- [x] Make brand scrolling seamless with softened edges.
+- [x] Restore screenshot orange and light hero button; remove wordmark dot gaps and location text.
+- [x] Add a restrained, accessible desktop cursor and verify mobile.
+- [x] Add interactive integration pulses with matching phone paths and keyboard/touch access.
+- [x] Refine site motion performance and verify desktop, phone and reduced-motion states.
+- [x] Refine mobile typography, section rhythm, card layouts, process stack and integrations; verify narrow and wide phones.
+- [x] Replace the hero terminal with marble artwork and a restrained watermark; verify desktop and phone layouts.
+- [x] Add the 35 completed guides at their suggested URLs with unique metadata and the approved related links.
+- [x] Match the existing design, retain illustrative labels, and link the guide directory from the homepage.
+- [x] Verify every guide, related link, inquiry CTA, and phone layout.
+- [x] Connect navbar Industries to the clustered directory and verify desktop and phone navigation.
+- [x] Replace Industries directory navigation with an existing-style icon dropdown linking directly to all workflows; verify desktop and phone.
+- [x] Connect Google Analytics and verify page tracking in preview and on the published site.
+- [x] Add search metadata, structured data and a live sitemap for all 38 public pages.
+- [x] Add the Web3Forms contact page and inquiry links; verify phone layout and honest failure handling.
+- [x] Publish Google verification and sitemap, then verify and submit in Search Console.
+- [x] Unify the logo with the attention-strip orange and refine Contact Us.
+- [x] Complete shared navigation and give each industry a suitable existing-style icon.
+- [x] Strengthen and verify metadata for all 35 articles and public pages.
+- [x] Refine the hero with restrained spatial motion, cleaner technical detail and a grounded metrics rail; verify desktop, phones and reduced motion.
+- [x] Polish hero composition, material depth and pointer response without changing the approved identity; verify desktop and phones.
+- [x] Replace the hero rock with an interactive Engine Blade and verify desktop, phones, keyboard and reduced motion.
+- [x] Refine Engine Blade materials and legibility, hero typography and tactile CTA, technology ticker, and metric hairlines; verify desktop and phones.
+- [x] Restore a premium audit attention bar and verify its desktop, phone and contact-link behavior.
+- [x] Polish announcement contrast, tablet node clarity and clean edges, tighten hero proof spacing and brighten technology names; verify desktop and phones.
+- [x] Add calm continuous Engine Blade charging, preserve inspection and verify phone layouts and motion safeguards.
+- [x] Elevate the existing site's color depth, surface detail and typographic crispness without changing content or layout; tune charging and verify logos on phones and inner pages.
+- [x] Rebuild founder videos around dominant Josef Rakich and Adrian Mudronja features; add verified social links, genuine transcripts and uncropped supporting-client footage; verify desktop and phone.
+- [x] Move founder proof directly below the hero, connect website praise to the AI offer, and add lazy muted previews with full-sound playback.
+- [x] Point canonical URLs, social URLs, structured data and sitemap discovery to imperioautomation.com; verify metadata and routing tests.
+- [ ] Finish connecting imperioautomation.com as the primary custom domain and redirect the Lovable address; ownership is verified, but the root A record still points to 216.198.79.1 instead of the required 185.158.133.1. After DNS propagates, use Check again and set the domain as primary.
+- [x] Move founder videos to the third substantive homepage section, after Services; verify section order and dark visual treatment.
+- [x] Replace the basic process-card stack with a polished scroll-driven shutter deck; verify desktop, phones, direct stage navigation and reduced motion.
+- [x] Elevate the contact page to the hero's visual caliber while preserving Web3Forms delivery; verify desktop, phones and the accepted-submission interface.
+- [ ] Verify or replace the 120+ workflows, 40K+ hours and 35+ systems claims with sourced figures.
+- [ ] Confirm Web3Forms inbox delivery: automated tests were rejected by the form service; requires a successful ordinary-browser submission and owner inbox confirmation.
+- [x] Brighter, sharper orange on primary buttons and key metrics
+- [x] Refine integration diagram materials, local tool icons and calm staggered pulses; verify desktop, phones, interaction and reduced motion.
+- [ ] Resolve launch credibility gaps, consistent scoping and approved pricing; check public pages and interactive contact journeys.
+- [x] Fix testimonial playback glitches and make play-button feedback immediate.
+- [x] Refine desktop scale so the site feels less zoomed in without changing the approved design.
+- [x] Match the testimonial grid to the supplied reference: three columns on desktop, two on mobile, 9:16 media and hairline gaps while preserving playback and social verification.
+- [x] Give the hero more breathing room on desktop and phones without changing its content or visual identity.
+- [x] Refine hero symmetry and navbar clearance; balance crisp mobile CTAs and Engine Blade artwork.
+- [x] Replace the sample portal with a direct Client Login link to the hosted workspace in desktop and mobile navigation.
